@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="fr" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Absolute Chronology Bible History Timeline - Archive</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- Top Site Header -->
+  <header class="tg-header">
+    <div class="tg-header-left">
+      <a href="#top" class="tg-brand" title="Local full archive of time.graphics/line/478378">
+        <span class="tg-brand-text">TIME.GRAPHICS</span>
+        <span class="tg-archive-pill" data-i18n="archivePill">ARCHIVE LOCALE #478378</span>
+      </a>
+      <nav class="tg-nav">
+        <a href="#timeline-section" class="tg-nav-link" data-i18n="navTimeline">Frise</a>
+        <a href="#about-section" class="tg-nav-link" data-i18n="navAbout">À propos &amp; Légende</a>
+        <a href="#comments-section" class="tg-nav-link"><span data-i18n="navComments">Commentaires</span> <span id="navCommentsCount" class="badge-mini">6</span></a>
+        <button id="openRefsBtn" type="button" class="tg-nav-btn"><span data-i18n="navRefs">Références &amp; PDF</span> <span id="navRefsCount" class="badge-mini">187</span></button>
+      </nav>
+    </div>
+    <div class="tg-header-right">
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button id="langBtnFr" type="button" class="lang-btn" data-lang="fr">FR</button>
+        <button id="langBtnEn" type="button" class="lang-btn" data-lang="en">EN</button>
+      </div>
+      <button id="exportJsonBtn" type="button" class="tg-action-btn" data-i18n="exportJson">Exporter JSON</button>
+      <button id="exportCsvBtn" type="button" class="tg-action-btn" data-i18n="exportCsv">Exporter CSV</button>
+      <a href="https://time.graphics/line/478378?view=vertical" target="_blank" rel="noopener" class="tg-action-btn" data-i18n="originalUrl">Site d'origine ↗</a>
+      <button id="themeToggleBtn" type="button" class="tg-icon-btn" title="Toggle Light / Dark theme" aria-label="Toggle theme">◐</button>
+    </div>
+  </header>
+
+  <!-- Sub-toolbar -->
+  <div class="vt-toolbar" id="top">
+    <div class="vt-toolbar-left">
+      <div class="vt-view-switch" role="tablist">
+        <button id="btnViewHorizontal" type="button" class="vt-switch-btn" role="tab" aria-selected="false">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M2 8h12M5 5v6M11 4v8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          <span data-i18n="viewHorizontal">Frise</span>
+        </button>
+        <button id="btnViewVertical" type="button" class="vt-switch-btn active" role="tab" aria-selected="true">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M8 2v12M5 5h6M4 11h8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          <span data-i18n="viewVertical">Verticale</span>
+        </button>
+      </div>
+      <span id="eventsCounter" class="vt-counter">1 842 événements</span>
+      <span id="filteredBadge" class="vt-filtered-badge hidden"></span>
+    </div>
+
+    <div class="vt-toolbar-right">
+      <div class="vt-search-box">
+        <svg class="vt-search-icon" width="14" height="14" viewBox="0 0 16 16" fill="none"><circle cx="7" cy="7" r="5" stroke="currentColor" stroke-width="1.5"/><path d="M11 11l3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        <input id="searchInput" type="search" placeholder="Rechercher événements, notes, versets, liens..." autocomplete="off" />
+        <button id="clearSearchBtn" type="button" class="vt-clear-btn hidden" title="Clear">×</button>
+      </div>
+      <select id="typeFilter" class="vt-select"></select>
+      <select id="categoryFilter" class="vt-select"></select>
+      <select id="groupFilter" class="vt-select"></select>
+      <button id="toggleExtraFiltersBtn" type="button" class="vt-tool-btn" title="More filters">
+        <svg width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="M2 4h12M4 8h8M6 12h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Secondary Filter Strip -->
+  <div id="extraFiltersBar" class="vt-extra-filters hidden">
+    <label class="vt-chip-check"><input type="checkbox" id="onlyNotesChk" /> <span data-i18n="onlyNotes">Uniquement avec notes (869)</span></label>
+    <label class="vt-chip-check"><input type="checkbox" id="onlyMediaChk" /> <span data-i18n="onlyMedia">Uniquement avec images/PDF (298)</span></label>
+    <label class="vt-chip-check"><input type="checkbox" id="onlyLinksChk" /> <span data-i18n="onlyLinks">Uniquement avec liens web</span></label>
+    <label class="vt-chip-check"><input type="checkbox" id="includeGroupsChk" checked /> <span data-i18n="showGroups">Afficher les en-têtes de groupes</span></label>
+    <button id="resetAllFiltersBtn" type="button" class="vt-reset-btn" data-i18n="resetFilters">Réinitialiser</button>
+  </div>
+
+  <!-- MAIN CONTENT AREA -->
+  <main id="timeline-section" class="main-shell">
+    <!-- VERTICAL TIMELINE VIEW -->
+    <div id="verticalViewContainer" class="vt-container">
+      <div id="vtList" class="vt-list"></div>
+      <div id="vtLoadMoreWrap" class="vt-load-more-wrap hidden">
+        <button id="vtLoadMoreBtn" type="button" class="vt-load-more-btn"></button>
+        <button id="vtLoadAllBtn" type="button" class="vt-load-more-btn secondary" data-i18n="showAllMatching">Tout afficher</button>
+      </div>
+      <aside id="eraRail" class="vt-era-rail" aria-label="Era navigation"></aside>
+    </div>
+
+    <!-- HORIZONTAL TIMELINE VIEW -->
+    <div id="horizontalViewContainer" class="ht-container hidden">
+      <div class="ht-controls">
+        <button id="htZoomIn" type="button" class="ht-btn" data-i18n="zoomIn">+ Zoomer</button>
+        <button id="htZoomOut" type="button" class="ht-btn" data-i18n="zoomOut">− Dézoomer</button>
+        <button id="htFitAll" type="button" class="ht-btn" data-i18n="fitAll">Tout afficher</button>
+        <span id="htRangeLabel" class="ht-range-label"></span>
+        <span class="ht-hint" data-i18n="htHint">Glisser pour déplacer • Molette pour zoomer • Cliquer pour les détails</span>
+      </div>
+      <div id="htViewport" class="ht-viewport">
+        <canvas id="htCanvas"></canvas>
+        <div id="htTooltip" class="ht-tooltip hidden"></div>
+      </div>
+    </div>
+  </main>
+
+  <!-- ABOUT / DESCRIPTION / LEGEND / CONTRIBUTORS -->
+  <section id="about-section" class="info-section">
+    <div class="info-inner">
+      <div class="info-header-row">
+        <div>
+          <h1 id="timelineTitle" class="info-title"></h1>
+          <div class="info-meta-bar">
+            <span><span data-i18n="metaCategory">Catégorie :</span> <strong data-i18n="metaCategoryVal">Autre</strong></span>
+            <span>•</span>
+            <span><span data-i18n="metaAuthor">Auteur :</span> <strong>AJ Koehler</strong></span>
+            <span>•</span>
+            <span><span data-i18n="metaViews">Vues à la capture :</span> <strong id="metaViews">7 203</strong></span>
+            <span>•</span>
+            <span id="metaCounts"></span>
+          </div>
+        </div>
+      </div>
+
+      <div id="legendStrip" class="legend-strip"></div>
+
+      <div id="timelineDescription" class="rich-description"></div>
+
+      <div class="contributors-box">
+        <h4 data-i18n="contributorsHeading">Contributeurs</h4>
+        <div class="contributor-card">
+          <div class="contributor-avatar">AJ</div>
+          <div>
+            <div class="contributor-role" data-i18n="createdBy">Créé par</div>
+            <div class="contributor-name">AJ Koehler</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMMENTS SECTION -->
+  <section id="comments-section" class="comments-section">
+    <div class="info-inner">
+      <h2 class="comments-heading"><span data-i18n="commentsHeading">Commentaires</span> <span id="commentsCountBadge" class="badge-mini">6</span></h2>
+      <div id="commentsList" class="comments-list"></div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="info-inner footer-row">
+      <span id="footerLeft"></span>
+      <span id="footerRight"></span>
+    </div>
+  </footer>
+
+  <!-- DETAIL MODAL -->
+  <div id="detailModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div id="modalBadges" class="modal-badges"></div>
+        <div style="display:flex;align-items:center;gap:8px">
+          <button id="modalOrigToggleBtn" type="button" class="tg-action-btn hidden"></button>
+          <button id="closeModalBtn" type="button" class="modal-close" aria-label="Close">×</button>
+        </div>
+      </div>
+      <h2 id="modalTitle" class="modal-title"></h2>
+      <div id="modalDates" class="modal-dates"></div>
+      <div id="modalBody" class="modal-body"></div>
+      <div id="modalMedia" class="modal-media"></div>
+      <div id="modalLinks" class="modal-links"></div>
+      <div class="modal-footer">
+        <button id="modalPrevBtn" type="button" class="tg-action-btn" data-i18n="prevBtn">← Précédent</button>
+        <button id="modalJumpBtn" type="button" class="tg-action-btn" data-i18n="locateBtn">Localiser dans la vue verticale</button>
+        <button id="modalNextBtn" type="button" class="tg-action-btn" data-i18n="nextBtn">Suivant →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- REFERENCES & PDFs MODAL -->
+  <div id="refsModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card modal-wide">
+      <div class="modal-header">
+        <h2 class="modal-title" style="margin:0" data-i18n="refsModalTitle">Toutes les références, liens externes &amp; fichiers joints</h2>
+        <button id="closeRefsBtn" type="button" class="modal-close" aria-label="Close">×</button>
+      </div>
+      <div class="refs-toolbar">
+        <div class="vt-view-switch">
+          <button id="refsTabLinks" type="button" class="vt-switch-btn active"><span data-i18n="refsWebLinks">Liens web</span> (<span id="refsLinksCount">48</span>)</button>
+          <button id="refsTabFiles" type="button" class="vt-switch-btn"><span data-i18n="refsFiles">PDF &amp; fichiers joints</span> (<span id="refsFilesCount">139</span>)</button>
+        </div>
+        <input id="refsSearchInput" type="search" class="refs-search" />
+      </div>
+      <div id="refsList" class="refs-list"></div>
+    </div>
+  </div>
+
+  <!-- IMAGE LIGHTBOX -->
+  <div id="lightbox" class="lightbox hidden">
+    <button id="closeLightboxBtn" type="button" class="lightbox-close">×</button>
+    <img id="lightboxImg" src="" alt="" />
+    <div id="lightboxCaption" class="lightbox-caption"></div>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+{
+  "name": "bible-history-timeline-478378",
+  "version": "1.0.0",
+  "description": "Complete local offline replica of https://time.graphics/line/478378?view=vertical (Absolute Chronology Bible History Timeline by AJ Koehler)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  }
+}
