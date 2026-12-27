@@ -1,6 +1,6 @@
 (() => {
   let DATA = null;
-  let TR_FR = { meta: {}, titles: {}, descriptions: {}, comments: {} };
+  let TR_FR = { meta: {}, titles: {}, descriptions: {} };
   let LANG = 'fr';
   let filteredItems = [];
   let visibleCount = 120;
@@ -19,7 +19,6 @@
       siteCredit: 'by AJ Koehler',
       navTimeline: 'Timeline',
       navAbout: 'About',
-      navComments: 'Comments',
       navRefs: 'References & PDFs',
       exportJson: 'Export JSON',
       exportCsv: 'Export CSV',
@@ -41,7 +40,12 @@
       zoomIn: '+ Zoom In',
       zoomOut: '− Zoom Out',
       fitAll: 'Fit All',
-      htHint: 'Drag horizontally to pan • Wheel to zoom • Click any item for full notes & media',
+      htHint: 'Drag sideways to move through time. Ctrl + wheel, or two fingers, to zoom.',
+      htPrev: '← Earlier',
+      htNext: 'Later →',
+      htListZoom: 'Zoom here',
+      htEmpty: 'Nothing to show in these years. Move, zoom out or clear the filters.',
+      htMore: n => `${n} more items, click to list them`,
       metaCategory: 'Category:',
       metaCategoryVal: 'Other',
       metaAuthor: 'Author:',
@@ -49,9 +53,8 @@
       metaCounts: (st) => `${st.events} events • ${st.periods.toLocaleString('en-US')} periods • ${st.groups} groups • ${st.withNotes} notes • ${st.uniqueLinks} links • ${st.uniqueFiles} attached files`,
       contributorsHeading: 'Contributors',
       createdBy: 'Created by',
-      commentsHeading: 'Comments',
       footerLeft: 'Timeline created by AJ Koehler, originally published on <a href="https://time.graphics/line/478378?view=vertical" target="_blank" rel="noopener">time.graphics</a>',
-      footerRight: '1,842 items, 869 notes, 6 comments, 48 links and 367 images and files, copied on 27 December 2026.',
+      footerRight: '1,842 items, 869 notes, 48 links and 367 images and files, copied on 27 December 2026.',
       prevBtn: '← Previous',
       locateBtn: 'Locate in Vertical View',
       nextBtn: 'Next →',
@@ -99,7 +102,6 @@
       siteCredit: 'par AJ Koehler',
       navTimeline: 'Frise',
       navAbout: 'À propos',
-      navComments: 'Commentaires',
       navRefs: 'Références & PDF',
       exportJson: 'Exporter JSON',
       exportCsv: 'Exporter CSV',
@@ -121,7 +123,12 @@
       zoomIn: '+ Zoomer',
       zoomOut: '− Dézoomer',
       fitAll: 'Tout afficher',
-      htHint: 'Glisser horizontalement pour déplacer • Molette pour zoomer • Cliquer pour les notes et médias',
+      htHint: 'Glissez de côté pour avancer dans le temps. Ctrl + molette, ou deux doigts, pour zoomer.',
+      htPrev: '← Avant',
+      htNext: 'Après →',
+      htListZoom: 'Zoomer ici',
+      htEmpty: 'Rien à montrer sur ces années. Déplacez-vous, dézoomez ou effacez les filtres.',
+      htMore: n => `${n} éléments de plus, cliquez pour la liste`,
       metaCategory: 'Catégorie :',
       metaCategoryVal: 'Autre',
       metaAuthor: 'Auteur :',
@@ -129,9 +136,8 @@
       metaCounts: (st) => `${st.events} événements • ${st.periods.toLocaleString('fr-FR')} périodes • ${st.groups} groupes • ${st.withNotes} notes • ${st.uniqueLinks} liens • ${st.uniqueFiles} fichiers joints`,
       contributorsHeading: 'Contributeurs',
       createdBy: 'Créé par',
-      commentsHeading: 'Commentaires',
       footerLeft: 'Frise créée par AJ Koehler, publiée à l\'origine sur <a href="https://time.graphics/line/478378?view=vertical" target="_blank" rel="noopener">time.graphics</a>',
-      footerRight: '1 842 éléments, 869 notes, 6 commentaires, 48 liens et 367 images et fichiers, copiés le 27 décembre 2026.',
+      footerRight: '1 842 éléments, 869 notes, 48 liens et 367 images et fichiers, copiés le 27 décembre 2026.',
       prevBtn: '← Précédent',
       locateBtn: 'Localiser dans la vue verticale',
       nextBtn: 'Suivant →',
@@ -259,14 +265,9 @@
   let catFilter = 'all';
   const noteState = {}; // uid -> { open, orig }: kept when the list is drawn again
 
-  let htState = {
-    viewStart: -5500,
-    viewEnd: 2100,
-    dragging: false,
-    dragStartX: 0,
-    dragStartView: 0,
-    hoveredItem: null,
-    hitBoxes: []
+  // The years shown by the horizontal view. It opens on the kings of Israel and Judah, the busiest part.
+  const htState = {
+    viewStart: -1060, viewEnd: -560, plotW: 1, side: 0, moved: false, lists: [], listRange: [0, 0]
   };
 
   const $ = (id) => document.getElementById(id);
@@ -365,11 +366,6 @@
     return '';
   }
 
-  function fmtCommentDate(dateStr) {
-    if (LANG !== 'fr' || !dateStr) return dateStr;
-    const map = { Jan: 'janv.', Feb: 'févr.', Mar: 'mars', Apr: 'avr.', May: 'mai', Jun: 'juin', Jul: 'juil.', Aug: 'août', Sep: 'sept.', Oct: 'oct.', Nov: 'nov.', Dec: 'déc.' };
-    return dateStr.replace(/\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\b/g, (m) => map[m] || m);
-  }
 
   function trTitle(orig) {
     if (LANG === 'fr' && orig && TR_FR.titles && TR_FR.titles[orig]) return TR_FR.titles[orig];
@@ -641,7 +637,6 @@
     }
 
     renderEraRail();
-    renderComments();
     applyFilters();
     if (!$('refsModal').classList.contains('hidden')) renderRefsModal();
     if (!$('detailModal').classList.contains('hidden') && currentModalIdx >= 0) openDetailModal(currentModalIdx);
@@ -667,14 +662,12 @@
     }
 
     const st = DATA.meta.stats;
-    $('navCommentsCount').textContent = st.comments;
-    $('commentsCountBadge').textContent = st.comments;
     $('navRefsCount').textContent = st.uniqueLinks + st.uniqueFiles;
     $('refsLinksCount').textContent = st.uniqueLinks;
     $('refsFilesCount').textContent = st.uniqueFiles;
 
     const params = new URLSearchParams(window.location.search);
-    DATA.items.forEach((it) => { it.category = categoryOf(it); });
+    DATA.items.forEach((it) => { it.category = categoryOf(it); it.track = trackOf(it); });
     if (LEGEND_COLORS[params.get('cat')]) catFilter = params.get('cat');
     const wantedItem = params.get('item') || '';
     if (DATA.items.some(i => i.uid === wantedItem)) urlItem = wantedItem;
@@ -765,7 +758,11 @@
     fb.classList.toggle('hidden', !isFiltered);
 
     renderVerticalList();
-    if (currentView === 'horizontal') drawHorizontal();
+    if (currentView === 'horizontal') {
+      closeHtList();
+      showHtResults();
+      drawHorizontal();
+    }
   }
 
   function renderMediaHtml(mediaList) {
@@ -872,9 +869,9 @@
     const target = filteredItems.find(it => itemPos.get(it.uid) >= era.idx) || filteredItems[filteredItems.length - 1];
     if (currentView === 'horizontal') {
       const next = ERAS[i + 1];
-      htState.viewStart = era.year;
-      htState.viewEnd = Math.max(era.year + 20, next ? next.year : 3100);
-      drawHorizontal();
+      const end = next ? next.year : HT_MAX;
+      const pad = Math.max(4, (end - era.year) * 0.04);
+      setHtRange(era.year - pad, end + pad);
       setActiveEra(i);
     } else if (target) {
       jumpToItemUid(target.uid, 'start');
@@ -943,30 +940,6 @@
     setTimeout(() => el.classList.remove('vt-row-flash'), 2600);
   }
 
-  function renderComments() {
-    const container = $('commentsList');
-    function renderOne(c) {
-      const av = c.userAvatar
-        ? `<img class="comment-avatar" src="./${escHtml(c.userAvatar)}" alt="${escHtml(c.userName)}" />`
-        : `<div class="comment-avatar">${escHtml((c.userName || '?').slice(0, 2).toUpperCase())}</div>`;
-      const text = (LANG === 'fr' && TR_FR.comments && TR_FR.comments[String(c.id)]) ? TR_FR.comments[String(c.id)] : c.text;
-      const repliesHtml = c.replies && c.replies.length
-        ? `<div class="comment-replies">${c.replies.map(renderOne).join('')}</div>`
-        : '';
-      return `
-        <div class="comment-card">
-          <div class="comment-header">
-            ${av}
-            <span class="comment-author">${escHtml(c.userName)}</span>
-            <span class="comment-date">${escHtml(fmtCommentDate(c.dateStr))}</span>
-          </div>
-          <div class="comment-text">${linkify(text)}</div>
-          ${repliesHtml}
-        </div>
-      `;
-    }
-    container.innerHTML = DATA.comments.map(renderOne).join('');
-  }
 
   function openDetailModal(idx, keepOrigFlag = false) {
     if (idx < 0 || idx >= filteredItems.length) return;
@@ -1065,103 +1038,379 @@
     else updateActiveEra();
   }
 
+  // ---------- Horizontal view: one lane per people or subject, less detail when zoomed out ----------
+  const TRACKS = [
+    { id: 'people', fr: 'Patriarches et personnages', en: 'Patriarchs and people' },
+    { id: 'israel', fr: 'Israël', en: 'Israel' },
+    { id: 'judah', fr: 'Juda', en: 'Judah' },
+    { id: 'jesus', fr: 'Jésus et l\'Église', en: 'Jesus and the Church' },
+    { id: 'prophecy', fr: 'Prophéties et durées', en: 'Prophecies and time spans' },
+    { id: 'egypt', fr: 'Égypte', en: 'Egypt' },
+    { id: 'sumer', fr: 'Sumer et Akkad', en: 'Sumer and Akkad' },
+    { id: 'babylon', fr: 'Babylone et Kassites', en: 'Babylon and Kassites' },
+    { id: 'assyria', fr: 'Assyrie', en: 'Assyria' },
+    { id: 'hittite', fr: 'Hittites et Mitanni', en: 'Hittites and Mitanni' },
+    { id: 'levant', fr: 'Syrie, Tyr, Moab, Philistins', en: 'Syria, Tyre, Moab, Philistines' },
+    { id: 'persia', fr: 'Mèdes et Perses', en: 'Medes and Persians' },
+    { id: 'greece', fr: 'Grecs et successeurs d\'Alexandre', en: 'Greeks and Alexander\'s heirs' },
+    { id: 'rome', fr: 'Rome', en: 'Rome' },
+    { id: 'cycles', fr: 'Jubilés et olympiades', en: 'Jubilees and Olympiads' },
+    { id: 'genealogy', fr: 'Généalogie, 694 à 2050', en: 'Genealogy, 694 to 2050' },
+    { id: 'misc', fr: 'Autres faits et documents', en: 'Other facts and documents' }
+  ];
+
+  const TRACK_BY_GROUP = [
+    [/^(Seleucid|Ptolemeic|Trojan War)/, 'greece'],
+    [/^Egypt/, 'egypt'],
+    [/^(Kish|KISH|UR |Uruk|Lagash|Akkad|Babylon \(Ur)/, 'sumer'],
+    [/^(Babylon|Kassite)/, 'babylon'],
+    [/^Assyria/, 'assyria'],
+    [/^(Hittite|Mitanni)/, 'hittite'],
+    [/^(Syria|Hamath|Bīt Agusi|Kings of Tyre|MOAB|Early Philistines|Sea Peoples)/, 'levant'],
+    [/^(MEDO-PERSIA|Medes)/, 'persia'],
+    [/^ROME/, 'rome'],
+    [/^(Jubilee|Olympiads)/, 'cycles'],
+    [/^(ROYAL LINE - JUDAH|Israeli Exiles|3 DECREES)/, 'judah'],
+    [/^(ROYAL LINE - ISRAEL|JUDGES|CANAAN|Monarchy|10 PLAGUES)/, 'israel'],
+    [/^(JESUS|Ministry|Final Week|CHURCH|Heavenly|Millenial)/, 'jesus'],
+    [/^(430 yr|AGE OF THE|Daniel 11|EZEKIEL)/, 'prophecy'],
+    [/^Patriarchs/, 'people']
+  ];
+
+  function trackOf(it) {
+    const top = (it.groupPath || [])[0];
+    if (top) {
+      const m = TRACK_BY_GROUP.find(([re]) => re.test(top));
+      return m ? m[1] : 'misc';
+    }
+    const c = (it.color || '').toLowerCase();
+    const y = it.startSort;
+    const isPeriod = it.kind === 'period';
+    if (it.category === 'prophecy' || y > 2030) return 'prophecy';
+    if (c === '#ffffff' && isPeriod && y > 600) return 'genealogy';
+    if (/Egypt Dynasty 0|27th Dynasty|Pyramids/.test(it.title)) return 'egypt';
+    if (/Nimrod|Uruk|URAK|Mesopotamia/i.test(it.title)) return 'sumer';
+    if (/Jubilee/i.test(it.title)) return 'cycles';
+    if (isPeriod && (c === '#bb8106' || /^(Herodotus|Strabo|Hecataeus)/.test(it.title)) && !/time span/.test(it.title)) return 'greece';
+    if (isPeriod && c === '#ffcca3' && !/^Chedorlaomer/.test(it.title)) return 'people';
+    if (it.category === 'biblical' && y >= -1533 && y < 0) return y < -900 ? 'israel' : 'judah';
+    return 'misc';
+  }
+
+  const HT_MIN = -5600;
+  const HT_MAX = 3150;
+  const HT_LANE = 24;
+  const htClosed = new Set(); // lanes folded by the reader
+  const htText = document.createElement('canvas').getContext('2d');
+  const htTextW = new Map();
+
+  function htLabelWidth(label) {
+    if (!htTextW.has(label)) {
+      htText.font = '600 12px Inter, "Segoe UI", system-ui, sans-serif';
+      htTextW.set(label, Math.ceil(htText.measureText(label).width * 1.06) + 2);
+    }
+    return htTextW.get(label);
+  }
+
+  function htYear(y) {
+    const r = Math.round(y);
+    if (LANG === 'fr') return r < 0 ? `${-r} av. J.-C.` : r === 0 ? 'an 1' : `${r}`;
+    return r < 0 ? `${-r} BC` : r === 0 ? '1 AD' : `${r} AD`;
+  }
+
+  function htRange(s, e) {
+    const a = htYear(s);
+    const b = htYear(e);
+    return a === b ? a : `${a} – ${b}`;
+  }
+
+  const isLightTheme = () => document.documentElement.classList.contains('light');
+
+  // Dark text on light bars, white text on dark bars
+  function htBarColors(hex) {
+    const c = !hex || hex.toLowerCase() === '#07111b' ? '#58bcff' : hex;
+    const n = parseInt(c.slice(1), 16);
+    const lum = (0.299 * (n >> 16) + 0.587 * ((n >> 8) & 255) + 0.114 * (n & 255)) / 255;
+    return { bg: c, ink: lum > 0.52 ? '#101a24' : '#ffffff' };
+  }
+
+  // Splits the lane into bars (reigns, lives), dots (events) and closed groups (a dynasty and its reigns)
+  function htEntries(items, pxPerYear) {
+    const out = [];
+    const groups = new Map();
+    items.forEach((v) => {
+      const path = v.it.groupPath || [];
+      if (!path.length) { out.push(v); return; }
+      const key = path.join(' > ');
+      if (!groups.has(key)) groups.set(key, { path, items: [] });
+      groups.get(key).items.push(v);
+    });
+    groups.forEach((g, key) => {
+      if (g.items.length < 2) { out.push(...g.items); return; }
+      const s = Math.min(...g.items.map(v => v.s));
+      const e = Math.max(...g.items.map(v => v.e));
+      const periods = g.items.filter(v => v.it.kind === 'period').length;
+      const room = ((e - s) * pxPerYear) / (periods || g.items.length);
+      if (room >= 22 || g.items.length <= 3 && room > 8) { out.push(...g.items); return; }
+      const tally = {};
+      g.items.forEach((v) => { tally[v.it.color] = (tally[v.it.color] || 0) + 1; });
+      const color = Object.keys(tally).sort((a, b) => tally[b] - tally[a])[0];
+      out.push({ group: key, s, e, color, items: g.items, label: trTitle(g.path[g.path.length - 1]).replace(/\s+/g, ' ') });
+    });
+    return out;
+  }
+
+  // Places every entry on the first line where its bar AND its label fit. What does not fit is counted in a "+N" button.
+  function htLayout(entries, xOf, maxLanes) {
+    const placed = [];
+    const rest = [];
+    const ends = [];
+    const isBar = (v) => v.group || v.it.kind === 'period';
+    const put = (list, from, cap) => {
+      list.forEach((v) => {
+        const x = xOf(v.s);
+        const barW = isBar(v) ? Math.max(6, xOf(v.e) - x) : 10;
+        const label = v.label || trTitle(v.it.title).replace(/\s+/g, ' ');
+        const count = v.group ? ` (${v.items.length})` : '';
+        const textW = Math.min(190, htLabelWidth(label + count));
+        const inside = isBar(v) && barW >= textW + 14;
+        const total = inside ? barW : barW + 5 + textW;
+        let lane = from;
+        while (lane < cap && ends[lane] !== undefined && ends[lane] > x) lane++;
+        if (lane >= cap) { rest.push({ v, x }); return; }
+        ends[lane] = x + total + 9;
+        placed.push({ v, x, barW, textW, inside, lane, label: label + count, dot: !isBar(v) });
+      });
+    };
+    const byStart = (a, b) => a.s - b.s || b.e - a.e;
+    put(entries.filter(isBar).sort(byStart), 0, maxLanes);
+    const used = ends.length;
+    put(entries.filter(v => !isBar(v)).sort(byStart), used, used + Math.max(2, Math.ceil(maxLanes / 2)));
+    const clusters = [];
+    rest.sort((a, b) => a.x - b.x).forEach((r) => {
+      const last = clusters[clusters.length - 1];
+      if (last && r.x - last.x < 64) last.items.push(r.v);
+      else clusters.push({ x: r.x, items: [r.v] });
+    });
+    return { placed, clusters, lanes: ends.length };
+  }
+
+  const htFlat = (list) => list.flatMap(v => (v.group ? v.items : [v]));
+
   function drawHorizontal() {
     const vp = $('htViewport');
-    const canvas = $('htCanvas');
-    if (!vp || !canvas) return;
-    const dpr = window.devicePixelRatio || 1;
     const W = vp.clientWidth;
-    const H = vp.clientHeight;
-    canvas.width = W * dpr;
-    canvas.height = H * dpr;
-    const ctx = canvas.getContext('2d');
-    ctx.scale(dpr, dpr);
-
-    const isLight = document.documentElement.classList.contains('light');
-    ctx.fillStyle = isLight ? '#eef2f7' : '#22303f';
-    ctx.fillRect(0, 0, W, H);
-
+    if (!W) return;
+    const narrow = W < 760;
+    const side = narrow ? 0 : 158;
+    vp.classList.toggle('narrow', narrow); // on a phone the lane name sits above the lane
+    const plotW = W - side;
     const span = htState.viewEnd - htState.viewStart;
-    const xOf = (yr) => ((yr - htState.viewStart) / span) * W;
-
-    const fmtY = (y) => {
-      const r = Math.round(y);
-      if (r < 0) return LANG === 'fr' ? `${Math.abs(r)} av. J.-C.` : `${Math.abs(r)} BC`;
-      return LANG === 'fr' ? `${r} apr. J.-C.` : `${r} AD`;
-    };
+    const px = plotW / span;
+    const xOf = (yr) => (yr - htState.viewStart) * px;
+    htState.plotW = plotW;
+    htState.side = side;
     const t = I18N[LANG];
-    $('htRangeLabel').textContent = `${fmtY(htState.viewStart)} — ${fmtY(htState.viewEnd)} (${filteredItems.length.toLocaleString(LANG === 'fr' ? 'fr-FR' : 'en-US')} ${t.itemsUnit})`;
 
-    const rawStep = span / Math.min(10, Math.max(3, W / 105));
+    const rawStep = 105 / px;
     const mag = Math.pow(10, Math.floor(Math.log10(Math.max(1, rawStep))));
-    const step = rawStep / mag > 5 ? mag * 10 : rawStep / mag > 2 ? mag * 5 : rawStep / mag > 1 ? mag * 2 : mag;
-    const firstTick = Math.ceil(htState.viewStart / step) * step;
+    const step = Math.max(1, [1, 2, 5, 10].map(n => n * mag).find(n => n >= rawStep) || mag * 10);
+    const ticks = [];
+    for (let y = Math.ceil(htState.viewStart / step) * step; y <= htState.viewEnd; y += step) ticks.push(y);
 
-    ctx.strokeStyle = isLight ? 'rgba(0,0,0,0.08)' : 'rgba(255,255,255,0.08)';
-    ctx.fillStyle = isLight ? '#4b5a6b' : '#acb2ba';
-    ctx.font = '600 11px sans-serif';
-    ctx.lineWidth = 1;
-    const axisY = 34;
+    const eraHtml = ERAS.map((e, i) => {
+      const end = ERAS[i + 1] ? ERAS[i + 1].year : HT_MAX;
+      const x1 = Math.max(0, xOf(e.year));
+      const x2 = Math.min(plotW, xOf(end));
+      if (x2 - x1 < 3) return '';
+      const name = escHtml(e[LANG]);
+      return `<button type="button" class="ht-era${i % 2 ? ' alt' : ''}" data-ht-era="${i}" style="left:${x1.toFixed(1)}px;width:${(x2 - x1).toFixed(1)}px" title="${name}, ${escHtml(htRange(e.year, end))}">${x2 - x1 >= htLabelWidth(e[LANG]) + 8 ? name : ''}</button>`;
+    }).join('');
+    $('htAxis').innerHTML = `<div class="ht-plot" style="left:${side}px">${eraHtml}${ticks.map(y => `<span class="ht-tick" style="left:${xOf(y).toFixed(1)}px">${escHtml(htYear(y))}</span>`).join('')}</div>`;
 
-    for (let y = firstTick; y <= htState.viewEnd; y += step) {
-      const x = xOf(y);
-      ctx.beginPath();
-      ctx.moveTo(x, axisY);
-      ctx.lineTo(x, H);
-      ctx.stroke();
-      ctx.fillText(fmtY(y), x + 4, 22);
-    }
-
-    ctx.strokeStyle = isLight ? '#98a6b5' : '#58bcff';
-    ctx.beginPath();
-    ctx.moveTo(0, axisY);
-    ctx.lineTo(W, axisY);
-    ctx.stroke();
-
-    const visible = [];
-    for (let i = 0; i < filteredItems.length; i++) {
-      const it = filteredItems[i];
-      if (it.kind === 'group' || !it.start) continue;
+    const byTrack = new Map(TRACKS.map(tr => [tr.id, []]));
+    let inView = 0;
+    filteredItems.forEach((it, idx) => {
+      if (it.kind === 'group' || !it.start) return;
       const s = it.startSort;
-      const e = Math.max(it.endSort || s, s);
-      if (e < htState.viewStart - span * 0.05 || s > htState.viewEnd + span * 0.05) continue;
-      visible.push({ it, idx: i, s, e });
-    }
+      const v = { it, idx, s, e: Math.max(it.endSort || s, s) };
+      byTrack.get(it.track).push(v);
+    });
 
-    const rowH = 22;
-    const maxLanes = Math.max(8, Math.floor((H - axisY - 14) / rowH));
-    const laneEnds = new Array(maxLanes).fill(-Infinity);
-    htState.hitBoxes = [];
+    htState.lists = [];
+    const listRef = (title, items) => htState.lists.push({ title, items }) - 1;
+    const maxLanes = narrow ? 7 : 9;
+    const html = TRACKS.map((tr) => {
+      const inRange = (v) => v.e >= htState.viewStart && v.s <= htState.viewEnd;
+      // Group before cutting to the screen, so that a dynasty does not open or close while you drag
+      const entries = htEntries(byTrack.get(tr.id), px).filter(inRange);
+      if (!entries.length) return '';
+      const n = htFlat(entries).filter(inRange).length;
+      inView += n;
+      const name = escHtml(tr[LANG]);
+      const closed = htClosed.has(tr.id);
+      const head = `<button type="button" class="ht-track-head" data-ht-track="${tr.id}" aria-expanded="${!closed}"><span>${name}</span><small>${n}</small></button>`;
+      if (closed) return `<section class="ht-track closed">${head}<div class="ht-lanes" style="height:26px"></div></section>`;
+      // A long bar that began before the screen keeps its label visible
+      const xIn = (yr) => Math.max(-3, xOf(yr));
+      const lay = htLayout(entries, xIn, maxLanes);
+      const top = (lane) => 5 + lane * HT_LANE;
+      const bars = lay.placed.map((p) => {
+        const v = p.v;
+        const { bg, ink } = htBarColors(v.group ? v.color : v.it.color);
+        const barW = Math.min(p.barW, plotW + 6 - p.x);
+        const attr = v.group ? `data-ht-list="${listRef(v.label, v.items)}"` : `data-ht-idx="${v.idx}"`;
+        const tip = `${p.label}, ${htRange(v.s, v.e)}`;
+        return `<button type="button" class="ht-item${p.dot ? ' dot' : ''}${v.group ? ' group' : ''}${p.inside ? ' inside' : ''}" ${attr} style="left:${p.x.toFixed(1)}px;top:${top(p.lane)}px;--c:${bg};--ink:${ink}" title="${escHtml(tip)}"><i style="width:${barW.toFixed(1)}px">${p.inside ? `<b>${escHtml(p.label)}</b>` : ''}</i>${p.inside ? '' : `<span style="max-width:${p.textW}px">${escHtml(p.label)}</span>`}</button>`;
+      }).join('');
+      const more = lay.clusters.map((c) => {
+        const all = htFlat(c.items);
+        return `<button type="button" class="ht-more" data-ht-list="${listRef(tr[LANG], all)}" style="left:${Math.max(0, c.x).toFixed(1)}px;top:${top(lay.lanes)}px" title="${escHtml(t.htMore(all.length))}">+${all.length}</button>`;
+      }).join('');
+      const h = top(lay.lanes + (more ? 1 : 0)) + 5;
+      return `<section class="ht-track">${head}<div class="ht-lanes" style="height:${h}px">${bars}${more}</div></section>`;
+    }).join('');
 
-    for (const v of visible) {
-      const x1 = xOf(v.s);
-      const x2 = Math.max(x1 + 8, xOf(v.e));
-      const labelW = Math.min(180, Math.max(x2 - x1, 60));
-      let lane = -1;
-      for (let l = 0; l < maxLanes; l++) {
-        if (laneEnds[l] < x1 - 4) { lane = l; break; }
+    $('htTracks').innerHTML = html || `<p class="ht-empty">${escHtml(t.htEmpty)}</p>`;
+    $('htGrid').style.left = side + 'px';
+    $('htGrid').innerHTML = ticks.map(y => `<i style="left:${xOf(y).toFixed(1)}px"></i>`).join('');
+    $('htRangeLabel').textContent = `${htRange(htState.viewStart, htState.viewEnd)} (${inView.toLocaleString(LANG === 'fr' ? 'fr-FR' : 'en-US')} ${t.itemsUnit})`;
+  }
+
+  let htFrame = 0;
+  function redrawHorizontal() {
+    if (htFrame) return;
+    htFrame = requestAnimationFrame(() => { htFrame = 0; drawHorizontal(); });
+  }
+
+  function setHtRange(start, end) {
+    const span = Math.max(2, Math.min(HT_MAX - HT_MIN, end - start));
+    const mid = (start + end) / 2;
+    const s = Math.max(HT_MIN, Math.min(HT_MAX - span, mid - span / 2));
+    htState.viewStart = s;
+    htState.viewEnd = s + span;
+    closeHtList();
+    redrawHorizontal();
+  }
+
+  function zoomHt(factor, ratio = 0.5) {
+    const span = htState.viewEnd - htState.viewStart;
+    const next = Math.max(2, Math.min(HT_MAX - HT_MIN, span * factor));
+    const pivot = htState.viewStart + span * ratio;
+    setHtRange(pivot - next * ratio, pivot + next * (1 - ratio));
+  }
+
+  // After a search or a filter, move to the results when none of them is on screen
+  function showHtResults() {
+    const hits = filteredItems.filter(it => it.kind !== 'group' && it.start);
+    if (!hits.length || hits.length === DATA.items.length) return;
+    const end = (it) => Math.max(it.endSort || it.startSort, it.startSort);
+    if (hits.some(it => end(it) >= htState.viewStart && it.startSort <= htState.viewEnd)) return;
+    const a = Math.min(...hits.map(it => it.startSort));
+    const b = Math.max(...hits.map(end));
+    const pad = Math.max(10, (b - a) * 0.08);
+    setHtRange(a - pad, b + pad);
+  }
+
+  function openHtList(ref) {
+    const list = htState.lists[ref];
+    if (!list) return;
+    const items = [...list.items].sort((a, b) => a.s - b.s);
+    htState.listRange = [items[0].s, Math.max(...items.map(v => v.e))];
+    $('htListTitle').textContent = `${list.title} (${items.length})`;
+    $('htListBody').innerHTML = items.map(v =>
+      `<li><button type="button" data-ht-idx="${v.idx}"><i style="background:${htBarColors(v.it.color).bg}"></i><span>${escHtml(trTitle(v.it.title).replace(/\s+/g, ' '))}</span><small>${escHtml(htRange(v.s, v.e))}</small></button></li>`
+    ).join('');
+    $('htList').classList.remove('hidden');
+    $('htListBody').scrollTop = 0;
+    $('htListClose').focus({ preventScroll: true });
+  }
+
+  function closeHtList() {
+    $('htList').classList.add('hidden');
+  }
+
+  function bindHorizontal() {
+    const vp = $('htViewport');
+    $('htZoomIn').addEventListener('click', () => zoomHt(0.6));
+    $('htZoomOut').addEventListener('click', () => zoomHt(1 / 0.6));
+    $('htFitAll').addEventListener('click', () => setHtRange(HT_MIN, HT_MAX));
+    $('htPrev').addEventListener('click', () => { const d = (htState.viewEnd - htState.viewStart) * 0.6; setHtRange(htState.viewStart - d, htState.viewEnd - d); });
+    $('htNext').addEventListener('click', () => { const d = (htState.viewEnd - htState.viewStart) * 0.6; setHtRange(htState.viewStart + d, htState.viewEnd + d); });
+    $('htListClose').addEventListener('click', closeHtList);
+    $('htListZoom').addEventListener('click', () => {
+      const [a, b] = htState.listRange;
+      const pad = Math.max(1, (b - a) * 0.06);
+      setHtRange(a - pad, b + pad);
+    });
+    $('htListBody').addEventListener('click', (e) => {
+      const b = e.target.closest('[data-ht-idx]');
+      if (b) openDetailModal(Number(b.dataset.htIdx));
+    });
+
+    // One finger or the mouse moves through time, two fingers zoom. Vertical moves scroll the page.
+    const pointers = new Map();
+    let drag = null;
+    let pinch = null;
+    const ratioAt = (x) => Math.max(0, Math.min(1, (x - vp.getBoundingClientRect().left - htState.side) / htState.plotW));
+    vp.addEventListener('pointerdown', (e) => {
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
+      pointers.set(e.pointerId, e.clientX);
+      htState.moved = false;
+      if (pointers.size === 2) {
+        const [a, b] = [...pointers.values()];
+        pinch = { d: Math.max(20, Math.abs(a - b)), start: htState.viewStart, end: htState.viewEnd, ratio: ratioAt((a + b) / 2) };
+        drag = null;
+      } else drag = { x: e.clientX, start: htState.viewStart, end: htState.viewEnd };
+    });
+    window.addEventListener('pointermove', (e) => {
+      if (!pointers.has(e.pointerId)) return;
+      pointers.set(e.pointerId, e.clientX);
+      if (pinch && pointers.size === 2) {
+        const [a, b] = [...pointers.values()];
+        const old = pinch.end - pinch.start;
+        const span = Math.max(2, Math.min(HT_MAX - HT_MIN, old * pinch.d / Math.max(20, Math.abs(a - b))));
+        const pivot = pinch.start + old * pinch.ratio;
+        htState.moved = true;
+        setHtRange(pivot - span * pinch.ratio, pivot + span * (1 - pinch.ratio));
+      } else if (drag) {
+        const dx = e.clientX - drag.x;
+        if (Math.abs(dx) > 5) { htState.moved = true; vp.classList.add('dragging'); }
+        if (!htState.moved) return;
+        const d = -(dx / htState.plotW) * (drag.end - drag.start);
+        setHtRange(drag.start + d, drag.end + d);
       }
-      if (lane === -1) continue;
-      laneEnds[lane] = x1 + labelW;
-
-      const y = axisY + 8 + lane * rowH;
-      const col = v.it.color && v.it.color !== '#07111b' ? v.it.color : '#58bcff';
-      const w = Math.max(8, x2 - x1);
-
-      ctx.fillStyle = col;
-      ctx.globalAlpha = 0.88;
-      ctx.beginPath();
-      ctx.roundRect(x1, y, w, 16, 4);
-      ctx.fill();
-      ctx.globalAlpha = 1;
-
-      ctx.fillStyle = isLight ? '#1a2430' : '#eeeff1';
-      ctx.font = '500 11px sans-serif';
-      const title = trTitle(v.it.title).replace(/\s+/g, ' ').slice(0, 28);
-      ctx.fillText(title, x1 + (w > 45 ? 5 : w + 4), y + 12);
-
-      htState.hitBoxes.push({ x: x1, y, w: Math.max(w, labelW), h: 18, idx: v.idx, it: v.it });
-    }
+    });
+    ['pointerup', 'pointercancel'].forEach(ev => window.addEventListener(ev, (e) => {
+      pointers.delete(e.pointerId);
+      if (pointers.size < 2) pinch = null;
+      if (!pointers.size) { drag = null; vp.classList.remove('dragging'); }
+    }));
+    vp.addEventListener('wheel', (e) => {
+      if (e.ctrlKey || e.metaKey) {
+        e.preventDefault();
+        zoomHt(e.deltaY > 0 ? 1.25 : 0.8, ratioAt(e.clientX));
+      } else if (e.shiftKey || Math.abs(e.deltaX) > Math.abs(e.deltaY)) {
+        e.preventDefault();
+        const d = ((e.deltaX || e.deltaY) / htState.plotW) * (htState.viewEnd - htState.viewStart);
+        setHtRange(htState.viewStart + d, htState.viewEnd + d);
+      }
+    }, { passive: false });
+    vp.addEventListener('click', (e) => {
+      if (htState.moved && e.detail) return;
+      const item = e.target.closest('[data-ht-idx]');
+      if (item) { openDetailModal(Number(item.dataset.htIdx)); return; }
+      const list = e.target.closest('[data-ht-list]');
+      if (list) { openHtList(Number(list.dataset.htList)); return; }
+      const era = e.target.closest('[data-ht-era]');
+      if (era) { jumpToEra(Number(era.dataset.htEra)); return; }
+      const track = e.target.closest('[data-ht-track]');
+      if (track) {
+        const id = track.dataset.htTrack;
+        if (!htClosed.delete(id)) htClosed.add(id);
+        drawHorizontal();
+      }
+    });
   }
 
   function resetAllFilters() {
@@ -1382,91 +1631,14 @@
     });
     $('exportCsvBtn').addEventListener('click', exportCsv);
 
-    const vp = $('htViewport');
-    $('htZoomIn').addEventListener('click', () => {
-      const c = (htState.viewStart + htState.viewEnd) / 2;
-      const half = (htState.viewEnd - htState.viewStart) * 0.35;
-      htState.viewStart = c - Math.max(5, half);
-      htState.viewEnd = c + Math.max(5, half);
-      drawHorizontal();
-    });
-    $('htZoomOut').addEventListener('click', () => {
-      const c = (htState.viewStart + htState.viewEnd) / 2;
-      const half = (htState.viewEnd - htState.viewStart) * 0.75;
-      htState.viewStart = Math.max(-6000, c - half);
-      htState.viewEnd = Math.min(3500, c + half);
-      drawHorizontal();
-    });
-    $('htFitAll').addEventListener('click', () => {
-      htState.viewStart = -5500;
-      htState.viewEnd = 3100;
-      drawHorizontal();
-    });
-    const hitAt = (e) => {
-      const rect = vp.getBoundingClientRect();
-      const mx = e.clientX - rect.left;
-      const my = e.clientY - rect.top;
-      return htState.hitBoxes.find(b => mx >= b.x && mx <= b.x + b.w && my >= b.y && my <= b.y + b.h);
-    };
-    vp.addEventListener('pointerdown', (e) => {
-      htState.dragging = true;
-      htState.moved = false;
-      htState.dragStartX = e.clientX;
-      htState.dragStartView = htState.viewStart;
-    });
-    ['pointerup', 'pointercancel'].forEach(ev => window.addEventListener(ev, () => { htState.dragging = false; }));
-    window.addEventListener('pointermove', (e) => {
-      if (htState.dragging && currentView === 'horizontal') {
-        const span = htState.viewEnd - htState.viewStart;
-        const dx = e.clientX - htState.dragStartX;
-        if (Math.abs(dx) > 4) htState.moved = true;
-        const dYear = -(dx / vp.clientWidth) * span;
-        htState.viewStart = htState.dragStartView + dYear;
-        htState.viewEnd = htState.viewStart + span;
-        drawHorizontal();
-        return;
-      }
-      if (currentView !== 'horizontal') return;
-      const rect = vp.getBoundingClientRect();
-      const mx = e.clientX - rect.left;
-      const my = e.clientY - rect.top;
-      const hit = hitAt(e);
-      const tip = $('htTooltip');
-      if (hit) {
-        htState.hoveredItem = hit;
-        const ds = hit.it.start ? fmtFullDate(hit.it.start) : '';
-        const de = hit.it.end ? ' — ' + fmtFullDate(hit.it.end) : '';
-        tip.innerHTML = `<strong>${escHtml(trTitle(hit.it.title))}</strong><br><span style="color:var(--vt-accent)">${escHtml(ds + de)}</span>`;
-        tip.style.left = Math.min(vp.clientWidth - 280, mx + 14) + 'px';
-        tip.style.top = Math.max(10, my - 10) + 'px';
-        tip.classList.remove('hidden');
-      } else {
-        htState.hoveredItem = null;
-        tip.classList.add('hidden');
-      }
-    });
-    vp.addEventListener('wheel', (e) => {
-      e.preventDefault();
-      const rect = vp.getBoundingClientRect();
-      const ratio = (e.clientX - rect.left) / rect.width;
-      const span = htState.viewEnd - htState.viewStart;
-      const pivot = htState.viewStart + span * ratio;
-      const factor = e.deltaY > 0 ? 1.25 : 0.8;
-      const newSpan = Math.max(10, Math.min(10000, span * factor));
-      htState.viewStart = pivot - newSpan * ratio;
-      htState.viewEnd = htState.viewStart + newSpan;
-      drawHorizontal();
-    }, { passive: false });
-    vp.addEventListener('click', (e) => {
-      const hit = htState.moved ? null : hitAt(e);
-      if (hit) openDetailModal(hit.idx);
-    });
+    bindHorizontal();
 
     window.addEventListener('resize', () => {
       if (currentView === 'horizontal') drawHorizontal();
     });
     window.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
+        if ($('detailModal').classList.contains('hidden')) closeHtList();
         closeDetailModal();
         $('refsModal').classList.add('hidden');
         $('lightbox').classList.add('hidden');

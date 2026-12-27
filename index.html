@@ -18,7 +18,6 @@
       <nav class="tg-nav">
         <a href="#timeline-section" class="tg-nav-link" data-i18n="navTimeline">Frise</a>
         <a href="#about-section" class="tg-nav-link" data-i18n="navAbout">À propos</a>
-        <a href="#comments-section" class="tg-nav-link"><span data-i18n="navComments">Commentaires</span> <span id="navCommentsCount" class="badge-mini">6</span></a>
         <button id="openRefsBtn" type="button" class="tg-nav-btn"><span data-i18n="navRefs">Références &amp; PDF</span> <span id="navRefsCount" class="badge-mini">187</span></button>
       </nav>
     </div>
@@ -93,16 +92,27 @@
     <!-- HORIZONTAL TIMELINE VIEW -->
     <div id="horizontalViewContainer" class="ht-container hidden">
       <div class="ht-controls">
+        <button id="htPrev" type="button" class="ht-btn" data-i18n="htPrev">← Avant</button>
+        <button id="htNext" type="button" class="ht-btn" data-i18n="htNext">Après →</button>
         <button id="htZoomIn" type="button" class="ht-btn" data-i18n="zoomIn">+ Zoomer</button>
         <button id="htZoomOut" type="button" class="ht-btn" data-i18n="zoomOut">− Dézoomer</button>
         <button id="htFitAll" type="button" class="ht-btn" data-i18n="fitAll">Tout afficher</button>
-        <span id="htRangeLabel" class="ht-range-label"></span>
-        <span class="ht-hint" data-i18n="htHint">Glisser pour déplacer • Molette pour zoomer • Cliquer pour les détails</span>
+        <span id="htRangeLabel" class="ht-range-label" aria-live="polite"></span>
+        <span class="ht-hint" data-i18n="htHint"></span>
       </div>
       <div id="htViewport" class="ht-viewport">
-        <canvas id="htCanvas"></canvas>
-        <div id="htTooltip" class="ht-tooltip hidden"></div>
+        <div id="htAxis" class="ht-axis"></div>
+        <div id="htGrid" class="ht-grid" aria-hidden="true"></div>
+        <div id="htTracks"></div>
       </div>
+      <aside id="htList" class="ht-list hidden" role="dialog" aria-labelledby="htListTitle">
+        <header>
+          <h3 id="htListTitle"></h3>
+          <button id="htListZoom" type="button" class="ht-btn" data-i18n="htListZoom">Zoomer ici</button>
+          <button id="htListClose" type="button" class="modal-close" aria-label="Fermer">×</button>
+        </header>
+        <ul id="htListBody"></ul>
+      </aside>
     </div>
   </main>
 
@@ -136,14 +146,6 @@
           </div>
         </div>
       </div>
-    </div>
-  </section>
-
-  <!-- COMMENTS SECTION -->
-  <section id="comments-section" class="comments-section">
-    <div class="info-inner">
-      <h2 class="comments-heading"><span data-i18n="commentsHeading">Commentaires</span> <span id="commentsCountBadge" class="badge-mini">6</span></h2>
-      <div id="commentsList" class="comments-list"></div>
     </div>
   </section>
 
