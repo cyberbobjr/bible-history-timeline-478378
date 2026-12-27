@@ -194,6 +194,34 @@
 
   const $ = (id) => document.getElementById(id);
 
+
+  function readableAccent(hex, fallback) {
+    const isLight = document.documentElement.classList.contains('light');
+    if (!hex || typeof hex !== 'string') return fallback;
+    const c = hex.trim().toLowerCase();
+    if (c === '#07111b' || c === '#000000' || c === '#ffffff' || c === '#fff') return fallback;
+    const m = c.match(/^#([0-9a-f]{6})$/);
+    if (!m) return hex;
+    let r = parseInt(m[1].slice(0, 2), 16);
+    let g = parseInt(m[1].slice(2, 4), 16);
+    let b = parseInt(m[1].slice(4, 6), 16);
+    const lum = 0.2126 * r + 0.7152 * g + 0.0722 * b;
+    if (!isLight && lum < 128) {
+      // Blend toward white so dark reds/purples/browns are crisp on dark slate background
+      const t = Math.min(0.62, (145 - lum) / 170);
+      r = Math.round(r + (255 - r) * t);
+      g = Math.round(g + (255 - g) * t);
+      b = Math.round(b + (255 - b) * t);
+    } else if (isLight && lum > 150) {
+      // Darken pale yellows/greens/teals so they stay crisp on light background
+      const f = Math.max(0.42, 130 / lum);
+      r = Math.round(r * f);
+      g = Math.round(g * f);
+      b = Math.round(b * f);
+    }
+    return `#${r.toString(16).padStart(2,'0')}${g.toString(16).padStart(2,'0')}${b.toString(16).padStart(2,'0')}`;
+  }
+
   function escHtml(s) {
     return String(s || '')
       .replace(/&/g, '&amp;')
@@ -474,7 +502,8 @@
 
   function buildRowHtml(it, idx) {
     const t = I18N[LANG];
-    const color = it.color && it.color !== '#ffffff' && it.color !== '#07111b' ? it.color : (it.kind === 'period' ? '#d59f6b' : '#58bcff');
+    const fallbackCol = it.kind === 'period' ? '#d59f6b' : '#58bcff';
+    const color = readableAccent(it.color, fallbackCol);
     const isPeriodLike = it.kind === 'period' || (it.kind === 'group' && it.end);
     const kindLabel = t.kinds[it.kind] || it.kind.toUpperCase();
     const title = trTitle(it.title) || '(Untitled)';
@@ -608,7 +637,7 @@
     const it = filteredItems[idx];
     const kindLabel = t.kinds[it.kind] || it.kind.toUpperCase();
     const badges = [
-      `<span class="vt-kind-label" style="--item-color:${escHtml(it.color || '#58bcff')}">${escHtml(kindLabel)}</span>`,
+      `<span class="vt-kind-label" style="--item-color:${escHtml(readableAccent(it.color, '#58bcff'))}">${escHtml(kindLabel)}</span>`,
       ...trGroupPath(it.groupPath).map(g => `<span class="vt-group-pill">${escHtml(g)}</span>`)
     ];
     $('modalBadges').innerHTML = badges.join('');
@@ -957,6 +986,7 @@
       document.documentElement.classList.toggle('light');
       document.documentElement.classList.toggle('dark');
       if (currentView === 'horizontal') drawHorizontal();
+      else renderVerticalList();
     });
 
     $('exportJsonBtn').addEventListener('click', () => {
