@@ -308,13 +308,34 @@
       .replace(/"/g, '&quot;');
   }
 
+  // Footnote numbers of the copied articles are glued to the text before them ("Sarah93"): they are shown raised.
+  // Sumerian signs (DU7), Egyptian letters (yhw3), periods (IIIa1) and verses (Dn8:1) are not footnotes.
+  const RE_REF = /(?<![\p{L}\p{M}\d])([\p{L}\p{M}]{2,})([.,]?["”]?)(\d{1,3}(?:,\d{1,3})*)(?![\p{L}\p{M}\d(]|[:/.,-]\d|\[|\.\p{L})/gu;
+  const RE_REF_CLOSE = /(\([^()\n]*(?:\([^()\n]*\)[^()\n]*)*\)|\[[^[\]\n]*\p{L}{3}[^[\]\n]*(?<!\d)\]|[\p{L}.,!]["”!]|\p{L}\s?»)([.,]?)(\d{1,3})(?![\p{L}\p{M}\d]|[:/.,-]\d|(?<=»\d+)\s*«)/gu;
+  const RE_NOT_REF = /^(?:yhw|ḥq|db|Ibš|I{1,3}a|vols?|sect|pp?|vs|ch|wcc|neareastarch)$/i;
+  const RE_CAPS_REF = /^(?:[IVX]+|BCE?|CE|AD|YHWH)$/;
+  // Glued to another number, no rule can tell them apart: these are listed.
+  const RE_REF_NUM = /(?<![\d.])(3 April 1533|3rd April 1533|3 avril 1533|1600-1500|1279|35\.1446|18:30|332|9:26|16:40|86\.2230|naos 2248|Tebeth 14\/15|March 23|1[.,]17 m|\p{L}{3,} I)(112|136|70|24|102|289|257|219|25|50,51|282|23|162|228|179|109)(?!\d)/gu;
+
+  function textHtml(text) {
+    const mark = (n) => `\uE000${n}\uE001`;
+    return escHtml(String(text || '')
+      .replace(RE_REF_NUM, (m, before, n) => before + mark(n))
+      .replace(RE_REF, (m, word, end, n) => {
+        const caps = word.length > 1 && word === word.toUpperCase();
+        return RE_NOT_REF.test(word) || (caps && !(end ? /^BCE?$/ : RE_CAPS_REF).test(word)) || m === 'month9' ? m : word + end + mark(n);
+      })
+      .replace(RE_REF_CLOSE, (m, before, end, n) => before + end + mark(n)))
+      .replace(/\uE000/g, '<sup class="vt-ref">').replace(/\uE001/g, '</sup>');
+  }
+
   function linkify(text) {
-    const escaped = escHtml(text);
-    return escaped.replace(/(https?:\/\/[^\s<>"']+)/gi, (m) => {
-      const clean = m.replace(/[.,;:)\]]+$/, '');
-      const trail = m.slice(clean.length);
-      return `<a href="${clean}" target="_blank" rel="noopener noreferrer">${clean}</a>${trail}`;
-    });
+    return String(text || '').split(/(https?:\/\/[^\s<>"']+)/i).map((part, i) => {
+      if (i % 2 === 0) return textHtml(part);
+      const clean = part.replace(/[.,;:)\]]+$/, '');
+      const url = escHtml(clean);
+      return `<a href="${url}" target="_blank" rel="noopener noreferrer">${url}</a>${escHtml(part.slice(clean.length))}`;
+    }).join('');
   }
 
   function formatBytes(b) {
@@ -516,7 +537,7 @@
     const note = parseNote(trDesc(it.description, !!st.orig));
     const isLong = note.plain.length > NOTE_LIMIT || note.plain.split('\n').length > 5;
     const body = !note.plain ? ''
-      : isLong && !st.open ? `<div class="vt-item-desc vt-excerpt" data-expand="${it.uid}">${escHtml(excerptText(note.plain))}</div>`
+      : isLong && !st.open ? `<div class="vt-item-desc vt-excerpt" data-expand="${it.uid}">${textHtml(excerptText(note.plain))}</div>`
       : `<div class="vt-item-desc">${fullNoteHtml(note)}</div>`;
     const btns = (isLong ? `<button type="button" class="vt-expand-btn" data-expand="${it.uid}" aria-expanded="${st.open ? 'true' : 'false'}">${escHtml(st.open ? t.collapseNote : t.showFullNote)}</button>` : '')
       + (hasFr ? `<button type="button" class="vt-orig-btn" data-toggle-orig="${it.uid}">${escHtml(st.orig ? t.showFrench : t.showOriginalEn)}</button>` : '');

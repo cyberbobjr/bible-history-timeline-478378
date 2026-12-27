@@ -462,6 +462,7 @@ html.light .vt-row:hover .vt-card-body {
   max-width: 78ch;
 }
 .vt-note-text { white-space: pre-wrap; }
+.vt-ref { font-size: 0.68em; line-height: 0; vertical-align: super; margin-left: 1px; opacity: 0.75; }
 .vt-note-text + .vt-note-text { margin-top: 10px; }
 .vt-note-sep {
   border: none;
