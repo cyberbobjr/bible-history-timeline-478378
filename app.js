@@ -15,9 +15,10 @@
 
   const I18N = {
     en: {
-      archivePill: 'LOCAL ARCHIVE #478378',
+      siteTitle: 'Absolute Chronology of the Bible',
+      siteCredit: 'by AJ Koehler',
       navTimeline: 'Timeline',
-      navAbout: 'About & Legend',
+      navAbout: 'About',
       navComments: 'Comments',
       navRefs: 'References & PDFs',
       exportJson: 'Export JSON',
@@ -25,7 +26,7 @@
       originalUrl: 'Original URL ↗',
       viewHorizontal: 'Timeline',
       viewVertical: 'Vertical',
-      eventsWord: 'events',
+      eventsWord: 'items',
       showing: (n) => `Showing ${n.toLocaleString('en-US')}`,
       searchPlaceholder: 'Search events, notes, verses, references, links...',
       refsSearchPlaceholder: 'Filter links or filenames...',
@@ -49,8 +50,8 @@
       contributorsHeading: 'Contributors',
       createdBy: 'Created by',
       commentsHeading: 'Comments',
-      footerLeft: 'Complete offline local archive of <a href="https://time.graphics/line/478378?view=vertical" target="_blank" rel="noopener">time.graphics/line/478378?view=vertical</a>',
-      footerRight: 'All 1,842 items, 869 notes, 6 comments, 48 links, and 367 local media/PDF files preserved verbatim.',
+      footerLeft: 'Timeline created by AJ Koehler, originally published on <a href="https://time.graphics/line/478378?view=vertical" target="_blank" rel="noopener">time.graphics</a>',
+      footerRight: '1,842 items, 869 notes, 6 comments, 48 links and 367 images and files, copied on 27 December 2026.',
       prevBtn: '← Previous',
       locateBtn: 'Locate in Vertical View',
       nextBtn: 'Next →',
@@ -61,8 +62,15 @@
       noFiles: 'No matching files.',
       noNotes: 'No notes on this item.',
       extractedLinks: 'Extracted Links:',
-      showFullNote: 'Show full note',
+      showFullNote: 'Read the full note',
       collapseNote: 'Collapse note',
+      sources: 'Sources',
+      copyLink: 'Copy link',
+      linkCopied: 'Link copied',
+      copyPrompt: 'Copy this link:',
+      eraMenuLabel: 'Jump to an era…',
+      legendLabel: 'Colour legend, click a colour to filter',
+      moreFilters: 'More filters',
       showOriginalEn: 'Show EN original',
       showFrench: 'Show FR translation',
       itemsUnit: 'items',
@@ -73,34 +81,24 @@
         ['event', `Events only (${st.events})`],
         ['group', `Groups only (${st.groups})`]
       ],
-      catOptions: [
-        ['all', 'All categories'],
-        ['biblical', 'Green: Biblical'],
-        ['battles', 'Blue: Battles'],
-        ['secular', 'Teal: Secular'],
-        ['documents', 'Yellow: Documents / Stele'],
-        ['anchor_astro', 'Orange (white): Astro Anchors'],
-        ['anchor_hist', 'Orange (dark): Historical Anchors'],
-        ['people', 'Tan: People / Reigns'],
-        ['prophecy', 'Red: Prophecies / High Importance'],
-        ['other', 'Other / Royal Lines']
-      ],
       allGroupsOpt: (n) => `All groups (${n})`,
       legendPills: [
-        ['battles', '#1898e0', '', 'Blue: Battles'],
-        ['biblical', '#37a70b', '', 'Green: Biblical'],
-        ['secular', '#39eccf', '', 'Teal: Secular'],
-        ['documents', '#ffff50', '', 'Yellow: Documents / Stele'],
-        ['anchor_astro', '#f56c00', '', 'Orange (white): Astro Anchors'],
-        ['anchor_hist', '#f56c00', 'border:2px solid #111', 'Orange (dark): Historical Anchors'],
-        ['people', '#d59f6b', '', 'Tan: People / Reigns'],
-        ['prophecy', '#eb0808', '', 'Red: Prophecies / High Importance']
+        ['biblical', 'Biblical'],
+        ['battles', 'Battles'],
+        ['secular', 'Secular'],
+        ['documents', 'Documents, steles'],
+        ['anchor_astro', 'Astronomical anchors'],
+        ['anchor_hist', 'Historical anchors'],
+        ['people', 'People, reigns'],
+        ['prophecy', 'Prophecies, key items'],
+        ['other', 'Other']
       ]
     },
     fr: {
-      archivePill: 'ARCHIVE LOCALE #478378',
+      siteTitle: 'Chronologie absolue de la Bible',
+      siteCredit: 'par AJ Koehler',
       navTimeline: 'Frise',
-      navAbout: 'À propos & Légende',
+      navAbout: 'À propos',
       navComments: 'Commentaires',
       navRefs: 'Références & PDF',
       exportJson: 'Exporter JSON',
@@ -108,7 +106,7 @@
       originalUrl: "Site d'origine ↗",
       viewHorizontal: 'Frise',
       viewVertical: 'Verticale',
-      eventsWord: 'événements',
+      eventsWord: 'éléments',
       showing: (n) => `${n.toLocaleString('fr-FR')} affiché${n > 1 ? 's' : ''}`,
       searchPlaceholder: 'Rechercher événements, notes, versets, références, liens...',
       refsSearchPlaceholder: 'Filtrer les liens ou noms de fichiers...',
@@ -132,8 +130,8 @@
       contributorsHeading: 'Contributeurs',
       createdBy: 'Créé par',
       commentsHeading: 'Commentaires',
-      footerLeft: 'Archive locale hors-ligne complète de <a href="https://time.graphics/line/478378?view=vertical" target="_blank" rel="noopener">time.graphics/line/478378?view=vertical</a>',
-      footerRight: 'Les 1 842 éléments, 869 notes, 6 commentaires, 48 liens et 367 médias/PDF locaux sont conservés intégralement (EN & FR).',
+      footerLeft: 'Frise créée par AJ Koehler, publiée à l\'origine sur <a href="https://time.graphics/line/478378?view=vertical" target="_blank" rel="noopener">time.graphics</a>',
+      footerRight: '1 842 éléments, 869 notes, 6 commentaires, 48 liens et 367 images et fichiers, copiés le 27 décembre 2026.',
       prevBtn: '← Précédent',
       locateBtn: 'Localiser dans la vue verticale',
       nextBtn: 'Suivant →',
@@ -144,8 +142,15 @@
       noFiles: 'Aucun fichier correspondant.',
       noNotes: 'Aucune note sur cet élément.',
       extractedLinks: 'Liens extraits :',
-      showFullNote: 'Afficher la note complète',
+      showFullNote: 'Lire la note complète',
       collapseNote: 'Réduire la note',
+      sources: 'Sources',
+      copyLink: 'Copier le lien',
+      linkCopied: 'Lien copié',
+      copyPrompt: 'Copiez ce lien :',
+      eraMenuLabel: 'Aller à une époque…',
+      legendLabel: 'Légende des couleurs, cliquer sur une couleur pour filtrer',
+      moreFilters: 'Plus de filtres',
       showOriginalEn: "Voir l'original (EN)",
       showFrench: 'Voir en français (FR)',
       itemsUnit: 'éléments',
@@ -156,31 +161,103 @@
         ['event', `Événements uniquement (${st.events})`],
         ['group', `Groupes uniquement (${st.groups})`]
       ],
-      catOptions: [
-        ['all', 'Toutes les catégories'],
-        ['biblical', 'Vert : Biblique'],
-        ['battles', 'Bleu : Batailles'],
-        ['secular', 'Sarcelle : Profane / Séculier'],
-        ['documents', 'Jaune : Documents / Stèles'],
-        ['anchor_astro', 'Orange (blanc) : Ancres astronomiques'],
-        ['anchor_hist', 'Orange (sombre) : Ancres historiques'],
-        ['people', 'Beige : Personnages / Règnes'],
-        ['prophecy', 'Rouge : Prophéties / Haute importance'],
-        ['other', 'Autres / Lignées royales']
-      ],
       allGroupsOpt: (n) => `Tous les groupes (${n})`,
       legendPills: [
-        ['battles', '#1898e0', '', 'Bleu : Batailles'],
-        ['biblical', '#37a70b', '', 'Vert : Biblique'],
-        ['secular', '#39eccf', '', 'Sarcelle : Séculier'],
-        ['documents', '#ffff50', '', 'Jaune : Documents / Stèles'],
-        ['anchor_astro', '#f56c00', '', 'Orange (blanc) : Ancres astronomiques'],
-        ['anchor_hist', '#f56c00', 'border:2px solid #111', 'Orange (sombre) : Ancres historiques'],
-        ['people', '#d59f6b', '', 'Beige : Personnages / Règnes'],
-        ['prophecy', '#eb0808', '', 'Rouge : Prophéties / Haute importance']
+        ['biblical', 'Biblique'],
+        ['battles', 'Batailles'],
+        ['secular', 'Profane'],
+        ['documents', 'Documents, stèles'],
+        ['anchor_astro', 'Repères astronomiques'],
+        ['anchor_hist', 'Repères historiques'],
+        ['people', 'Personnages, règnes'],
+        ['prophecy', 'Prophéties, points clés'],
+        ['other', 'Autres']
       ]
     }
   };
+
+  const LEGEND_COLORS = {
+    biblical: '#37a70b', battles: '#1898e0', secular: '#39eccf', documents: '#ffff50',
+    anchor_astro: '#f56c00', anchor_hist: '#f56c00', people: '#d59f6b', prophecy: '#eb0808', other: '#8d96a0'
+  };
+
+  // The author's colours do not always follow his own legend: he also uses blue for the reigns of
+  // Assyrian kings and teal for Olympiads. The filter goes by subject, so that "Battles" lists battles.
+  function categoryOf(it) {
+    const c = (it.color || '').toLowerCase();
+    const g = it.groupPath ? String(it.groupPath) : '';
+    const isPeriod = it.kind === 'period';
+    if (it.kind === 'group') return 'other';
+    if (/^(#37a70b|#ffff50|#f56c00|#eb0808)$/.test(c)) return it.category;
+    if (/AGE OF THE GENTILES/.test(g)) return 'other';
+    if (/Olympiads/.test(g)) return 'secular';
+    if (/Jubilee|Ministry of Jesus|Final Week of Jesus|10 PLAGUES/.test(g)) return 'biblical';
+    if (/^(#1898e0|#39baec)$/.test(c)) return g === 'Assyria' && isPeriod ? 'people' : 'battles';
+    if (c === '#39eccf') return 'secular';
+    if (c === '#ffcca3') return 'people';
+    if (/Babylonian Revolt|COLLAPSE|Madness/i.test(it.title)) return 'secular';
+    return isPeriod || c === '#8818e0' ? 'people' : 'secular';
+  }
+
+  // Named eras. `uid` is the first item of the era in chronological order.
+  const ERAS = [
+    { uid: 'period-1703951', fr: "D'Adam à Noé", en: 'Adam to Noah' },
+    { uid: 'event-5084753', fr: 'Le Déluge et Babel', en: 'Flood and Babel' },
+    { uid: 'period-1703933', fr: 'Les patriarches', en: 'Patriarchs' },
+    { uid: 'event-5084751', fr: 'Israël en Égypte', en: 'Israel in Egypt' },
+    { uid: 'event-5084752', fr: "L'Exode", en: 'Exodus' },
+    { uid: 'period-1703925', fr: 'Canaan et les Juges', en: 'Canaan and Judges' },
+    { uid: 'period-1703923', fr: 'Saül, David, Salomon', en: 'Saul, David, Solomon' },
+    { uid: 'group-39636', fr: 'Les deux royaumes', en: 'Two kingdoms' },
+    { uid: 'event-5084759', fr: 'Chute de Samarie', en: 'Fall of Samaria' },
+    { uid: 'period-1703997', fr: "Babylone et l'exil", en: 'Babylon and exile' },
+    { uid: 'event-5084812', fr: "Retour d'exil", en: 'Return from exile' },
+    { uid: 'period-2730374', fr: 'Alexandre et les Grecs', en: 'Alexander, Greeks' },
+    { uid: 'period-2706030', fr: 'Rome et Hérode', en: 'Rome and Herod' },
+    { uid: 'period-3039498', fr: 'Vie de Jésus', en: 'Life of Jesus' },
+    { uid: 'event-5084773', fr: 'Les apôtres', en: 'The apostles' },
+    { uid: 'period-2748964', fr: "Après l'an 70", en: 'After 70 AD' },
+    { uid: 'event-5084754', fr: 'Depuis 1948', en: 'Since 1948' },
+    { uid: 'period-2819007', fr: 'Prophéties', en: 'Prophecies' }
+  ];
+
+  // Works quoted again and again in the notes: [pattern on normalised text, French label, English label]
+  const WORKS = [
+    [/^(herode le grand et jesus|herod the great and jesus)/, 'Gertoux, Hérode le Grand et Jésus', 'Gertoux, Herod the Great and Jesus'],
+    [/^(moise et l exode|moses and the exodus)/, "Gertoux, Moïse et l'Exode", 'Gertoux, Moses and the Exodus'],
+    [/^(le )?pharaon de l exode|^the pharaoh of the exodus/, "Gertoux, Le Pharaon de l'Exode", 'Gertoux, The Pharaoh of the Exodus'],
+    [/^(chronologie egyptienne|egyptian chronology)/, 'Gertoux, Chronologie égyptienne', 'Gertoux, Egyptian Chronology'],
+    [/^(datation de la chronologie biblique|dating the biblical chronology)/, 'Gertoux, Datation de la chronologie biblique', 'Gertoux, Dating the Biblical Chronology'],
+    [/^(examen des anachronismes|examination of anachronisms)/, 'Gertoux, Examen des anachronismes', 'Gertoux, Examination of Anachronisms'],
+    [/^(la reine esther|queen esther)/, 'Gertoux, La reine Esther, épouse de Xerxès', 'Gertoux, Queen Esther, Wife of Xerxes'],
+    [/^(noe et le deluge|noah and the deluge)/, 'Gertoux, Noé et le Déluge', 'Gertoux, Noah and the Deluge'],
+    [/^(datation de la chute de babylone|dating the fall of babylon)/, "Gertoux, Datation de la chute de Babylone et d'Ur", 'Gertoux, Dating the Fall of Babylon and Ur'],
+    [/^(nimrod a t il|did nimrod)/, 'Gertoux, Nimrod a-t-il construit la tour de Babel ?', 'Gertoux, Did Nimrod Build the Tower of Babel?'],
+    [/^(les )?rois david et salomon|^kings david and solomon/, 'Gertoux, Les rois David et Salomon', 'Gertoux, Kings David and Solomon'],
+    [/^(jonas contre|jonah vs)/, 'Gertoux, Jonas contre le roi de Ninive', 'Gertoux, Jonah vs King of Nineveh'],
+    [/^sarah (epouse|femme|wife)/, "Gertoux, Sarah, épouse d'Abraham", 'Gertoux, Sarah, Wife of Abraham'],
+    [/^(datation des cinq livres|dating the five books)/, 'Gertoux, Datation des cinq livres de Moïse', 'Gertoux, Dating the Five Books of Moses'],
+    [/^(le regne d akhenaton|the akhenaten)/, "Gertoux, Le règne d'Akhénaton", "Gertoux, Akhenaten's Reign"],
+    [/^(reunion|rencontre) au sommet|^summit meeting/, 'Gertoux, Rencontre au sommet entre Esther et Thémistocle', 'Gertoux, Summit Meeting between Esther and Themistocles'],
+    [/^(une datation claire|a clear dating)/, 'Gertoux, Une datation claire des âges sombres', 'Gertoux, A Clear Dating of Dark Ages'],
+    [/^(les chronologies assyriennes|assyrian and biblical)/, 'Gertoux, Les chronologies assyriennes et bibliques', 'Gertoux, Assyrian and Biblical Chronologies'],
+    [/^(une datation du deluge|a dating of the deluge)/, 'Gertoux, Une datation du Déluge', 'Gertoux, A Dating of the Deluge'],
+    [/^(les royaumes de david|david and solomon s)/, 'Gertoux, Les royaumes de David et Salomon', "Gertoux, David and Solomon's Kingdoms"],
+    [/^(datation de la campagne de sennacherib|dating the sennacherib)/, 'Gertoux, Datation de la campagne de Sennachérib', "Gertoux, Dating Sennacherib's Campaign"],
+    [/^(datation de la campagne de shoshenq|dating the shoshenq)/, 'Gertoux, Datation de la campagne de Shoshenq', "Gertoux, Dating Shoshenq's Campaign"],
+    [/^(datation de la fondation de carthage|dating (of )?the foundation of carthage)/, 'Gertoux, Datation de la fondation de Carthage', 'Gertoux, Dating the Foundation of Carthage'],
+    [/^ugbaru/, 'Gertoux, Ugbaru est Darius le Mède', 'Gertoux, Ugbaru is Darius the Mede'],
+    [/^(chronologie mesopotamienne|mesopotamian chronology)/, 'Gertoux, Chronologie mésopotamienne', 'Gertoux, Mesopotamian Chronology'],
+    [/^(la guerre de troie|the trojan war)/, 'Gertoux, La guerre de Troie', 'Gertoux, The Trojan War'],
+    [/^(chronologie absolue des mondes|absolute chronology of the ancient)/, 'Gertoux, Chronologie absolue des mondes anciens', 'Gertoux, Absolute Chronology of the Ancient Worlds'],
+    [/^(datation des deux recensements|dating the two censuses)/, 'Gertoux, Datation des deux recensements de Quirinius', 'Gertoux, Dating the Two Censuses of Quirinius'],
+    [/^(le livre d esther|the book of esther)/, "Gertoux, Le livre d'Esther", 'Gertoux, The Book of Esther'],
+    [/^(le livre de job|the book of job)/, 'Gertoux, Le livre de Job', 'Gertoux, The Book of Job'],
+    [/^(la reponse de job|job s answer)/, 'Gertoux, La réponse de Job', "Gertoux, Job's Answer"]
+  ];
+
+  let catFilter = 'all';
+  const noteState = {}; // uid -> { open, orig }: kept when the list is drawn again
 
   let htState = {
     viewStart: -5500,
@@ -251,8 +328,13 @@
     return String(y);
   }
 
-  function fmtDayMonth(d) {
-    if (!d) return '';
+  // The original stores "1 Jan" when only the year is known, so that day is not shown.
+  function isYearOnly(d) {
+    return (d.month || 1) === 1 && (d.day || 1) === 1;
+  }
+
+  function fmtDayMonth(d, exact = false) {
+    if (!d || (!exact && isYearOnly(d))) return '';
     const arr = LANG === 'fr' ? MONTHS_FR : MONTHS_EN;
     const m = arr[Math.max(0, Math.min(11, (d.month || 1) - 1))];
     return `${d.day || 1} ${m}`;
@@ -260,7 +342,7 @@
 
   function fmtFullDate(d) {
     if (!d) return '';
-    return `${fmtDayMonth(d)} ${fmtYear(d.year)}`;
+    return `${fmtDayMonth(d)} ${fmtYear(d.year)}`.trim();
   }
 
   function fmtDuration(s, e) {
@@ -302,6 +384,189 @@
     return trimmed;
   }
 
+  function normText(s) {
+    return s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+  }
+
+  const RE_AUTHOR_ONLY = /^(by |par |de )?gerard gertoux$/;
+
+  // Reads one source starting at lines[i]. Returns null when the line is ordinary text.
+  function readSource(lines, i) {
+    const line = lines[i].trim();
+    if (!line || line.length > 480) return null;
+    const n = normText(line);
+    const lab = (fr, en) => (LANG === 'fr' ? fr : en);
+    const url = (line.match(/https?:\/\/\S+/) || [''])[0];
+    const nextIdx = () => { let j = i + 1; while (j < lines.length && !lines[j].trim()) j++; return j; };
+
+    const wiki = line.match(/^(?:Wikipedia contributors|Contributeurs de Wikip[ée]dia)\.\s*\([^)]*\)\.\s*(.+?)\.\s+(?:In|Dans)\s+Wikip/);
+    if (wiki) return { label: lab('Wikipédia', 'Wikipedia') + ', ' + wiki[1], full: line, url, end: i + 1 };
+
+    if (/^(creation and catastrophe chronology|chronologie de la creation et des catastrophes)$/.test(n)) {
+      const j = nextIdx();
+      const two = j < lines.length && /setterfield/i.test(lines[j]) && lines[j].length < 60;
+      return { label: lab('Setterfield, Chronologie de la création et des catastrophes', 'Setterfield, Creation and Catastrophe Chronology'), full: two ? line + ', ' + lines[j].trim() : line, end: two ? j + 1 : i + 1 };
+    }
+    if (/^(yet another eclipse for herod|encore une autre eclipse pour herode)\b.*pratt$/.test(n)) {
+      const j = nextIdx();
+      const two = j < lines.length && /planetarian/i.test(lines[j]) && lines[j].length < 120;
+      return { label: lab('Pratt, Encore une autre éclipse pour Hérode', 'Pratt, Yet Another Eclipse for Herod'), full: two ? line + ' ' + lines[j].trim() : line, end: two ? j + 1 : i + 1 };
+    }
+    if (/^wires? clim change/.test(n)) {
+      let j = i + 1;
+      const extra = [line];
+      while (j < lines.length && j < i + 8 && /^(drought|3200|mediterranean a review|david kaniewski|secheresse|il y a 3200|mediterranee|$)/.test(normText(lines[j]))) {
+        if (lines[j].trim()) extra.push(lines[j].trim());
+        j++;
+      }
+      return { label: lab('Kaniewski et al., Sécheresse et effondrement sociétal', 'Kaniewski et al., Drought and Societal Collapse'), full: extra.join(' '), end: j };
+    }
+    if (n.length < 80 && /brownonne/.test(n) && /(stela|stele)/.test(n)) return { label: lab('Brownonne, La stèle de Mérenptah', 'Brownonne, The Merneptah Stela'), full: line, end: i + 1 };
+    if (n.length < 80 && /gedge/.test(n) && /(atonement|expiations)/.test(n)) return { label: lab("Gedge, L'horloge des expiations", 'Gedge, The Atonement Clock'), full: line, end: i + 1 };
+    if (n.length < 90 && /versebyverseministry org/.test(n) && /armstrong/.test(n)) return { label: 'Stephen Armstrong, Verse by Verse Ministry', full: line, url, end: i + 1 };
+
+    // Gérard Gertoux: "Title by Gertoux", "Gertoux, Gérard (2015). Title", or title and author on two lines
+    if (RE_AUTHOR_ONLY.test(n)) return { label: 'Gérard Gertoux', full: line, end: i + 1 };
+    const named = n.replace(/^(gertoux gerard|gerard gertoux)( 2015)? /, '').replace(/ (by|par|de|bu) gerard gertoux$/, '');
+    const hasAuthor = named !== n;
+    const work = WORKS.find(([re]) => re.test(named));
+    if (hasAuthor && named.length <= 190) {
+      return { label: work ? lab(work[1], work[2]) : 'Gertoux, ' + line.replace(/^(Gertoux, G[ée]rard|G[ée]rard Gertoux)\s*(\(2015\))?\.?\s*/i, '').replace(/,?\s+(by|par|de|bu)\s+G[ée]rard\s+Gertoux[\s.:]*$/i, ''), full: line, end: i + 1 };
+    }
+    if (work && named.length <= 130) {
+      const j = nextIdx();
+      if (j < lines.length && RE_AUTHOR_ONLY.test(normText(lines[j]))) return { label: lab(work[1], work[2]), full: line + ', ' + lines[j].trim(), end: j + 1 };
+      if (/(preuves|evidence|enquete|investigation)( \w+){0,4}$/.test(named)) return { label: lab(work[1], work[2]), full: line, end: i + 1 };
+    }
+    return null;
+  }
+
+  // Splits a note into text, sources and separators, in their original order.
+  function parseNote(text) {
+    const lines = text.replace(/_{3,}/g, '\n___\n').split('\n');
+    const blocks = [];
+    let buf = [];
+    const flush = () => {
+      const s = buf.join('\n').replace(/[ \t]+\n/g, '\n').replace(/\n{3,}/g, '\n\n').replace(/^\n+|\s+$/g, '');
+      if (s) blocks.push({ type: 'text', text: s });
+      buf = [];
+    };
+    for (let i = 0; i < lines.length;) {
+      if (lines[i].trim() === '___') {
+        flush();
+        if (blocks.length && blocks[blocks.length - 1].type !== 'sep') blocks.push({ type: 'sep' });
+        i++;
+        continue;
+      }
+      const src = readSource(lines, i);
+      if (src) {
+        flush();
+        blocks.push({ type: 'source', ...src });
+        i = src.end;
+      } else {
+        buf.push(lines[i]);
+        i++;
+      }
+    }
+    flush();
+    while (blocks.length && blocks[blocks.length - 1].type === 'sep') blocks.pop();
+    const sources = [];
+    blocks.forEach((b) => {
+      if (b.type === 'source' && !sources.some(s => s.label === b.label)) sources.push(b);
+    });
+    // "Gérard Gertoux" alone adds nothing when one of his works is already listed
+    const useful = sources.filter(s => s.label !== 'Gérard Gertoux' || !sources.some(o => o.label.startsWith('Gertoux,')));
+    return { blocks, sources: useful, plain: blocks.filter(b => b.type === 'text').map(b => b.text).join('\n') };
+  }
+
+  function sourceHtml(s) {
+    const tip = escHtml(s.full);
+    return s.url
+      ? `<a href="${escHtml(s.url)}" target="_blank" rel="noopener noreferrer" title="${tip}">${escHtml(s.label)}</a>`
+      : `<span title="${tip}">${escHtml(s.label)}</span>`;
+  }
+
+  function sourcesRowHtml(note) {
+    if (!note.sources.length) return '';
+    return `<div class="vt-sources"><b>${escHtml(I18N[LANG].sources)}</b> ${note.sources.map(sourceHtml).join('<i>·</i>')}</div>`;
+  }
+
+  function fullNoteHtml(note) {
+    // Several passages: say which source each one comes from. A single passage: the "Sources" line is enough.
+    const inline = note.sources.length > 1 && note.blocks.filter(b => b.type === 'text').length > 1;
+    const shown = inline ? note.blocks : note.blocks.filter(b => b.type !== 'source');
+    const blocks = shown.filter((b, i) => b.type !== 'sep' || (i > 0 && i < shown.length - 1 && shown[i + 1].type !== 'sep'));
+    return blocks.map((b) => {
+      if (b.type === 'text') return `<div class="vt-note-text">${linkify(b.text)}</div>`;
+      if (b.type === 'sep') return '<hr class="vt-note-sep" />';
+      return `<div class="vt-note-src">${sourceHtml(b)}</div>`;
+    }).join('');
+  }
+
+  const NOTE_LIMIT = 260;
+
+  function excerptText(plain) {
+    const flat = plain.replace(/\s+/g, ' ');
+    const q = $('searchInput').value.trim().toLowerCase();
+    const at = q ? flat.toLowerCase().indexOf(q) : -1;
+    const from = at > 180 ? flat.lastIndexOf(' ', at - 70) + 1 : 0;
+    return (from ? '… ' : '') + flat.slice(from, from + 460);
+  }
+
+  function noteInnerHtml(it) {
+    const t = I18N[LANG];
+    const st = noteState[it.uid] || {};
+    const hasFr = LANG === 'fr' && TR_FR.descriptions && TR_FR.descriptions[(it.description || '').trim()];
+    const note = parseNote(trDesc(it.description, !!st.orig));
+    const isLong = note.plain.length > NOTE_LIMIT || note.plain.split('\n').length > 5;
+    const body = !note.plain ? ''
+      : isLong && !st.open ? `<div class="vt-item-desc vt-excerpt" data-expand="${it.uid}">${escHtml(excerptText(note.plain))}</div>`
+      : `<div class="vt-item-desc">${fullNoteHtml(note)}</div>`;
+    const btns = (isLong ? `<button type="button" class="vt-expand-btn" data-expand="${it.uid}" aria-expanded="${st.open ? 'true' : 'false'}">${escHtml(st.open ? t.collapseNote : t.showFullNote)}</button>` : '')
+      + (hasFr ? `<button type="button" class="vt-orig-btn" data-toggle-orig="${it.uid}">${escHtml(st.orig ? t.showFrench : t.showOriginalEn)}</button>` : '');
+    return body + sourcesRowHtml(note) + (btns ? `<div class="vt-note-btns">${btns}</div>` : '');
+  }
+
+  function redrawNote(uid) {
+    const el = document.getElementById('note-' + uid);
+    const it = DATA.items.find(i => i.uid === uid);
+    if (el && it) el.innerHTML = noteInnerHtml(it);
+  }
+
+  // ---------- Address bar: chosen view, language, category and open item ----------
+  let urlItem = '';
+
+  function buildUrl(item) {
+    const u = new URL(window.location.href);
+    const set = (k, v) => { if (v) u.searchParams.set(k, v); else u.searchParams.delete(k); };
+    set('lang', LANG);
+    set('view', item ? 'vertical' : currentView);
+    set('cat', item || catFilter === 'all' ? '' : catFilter);
+    set('item', item);
+    u.hash = '';
+    return u.toString();
+  }
+
+  function syncUrl() {
+    const u = new URL(buildUrl(''));
+    if (urlItem) u.searchParams.set('item', urlItem);
+    try { history.replaceState(null, '', u); } catch (e) {}
+  }
+
+  async function copyItemLink(uid, btn) {
+    const t = I18N[LANG];
+    const link = buildUrl(uid);
+    try {
+      await navigator.clipboard.writeText(link);
+      const label = btn.querySelector('span') || btn;
+      label.textContent = t.linkCopied;
+      btn.classList.add('done');
+      setTimeout(() => { label.textContent = t.copyLink; btn.classList.remove('done'); }, 1800);
+    } catch (e) {
+      window.prompt(t.copyPrompt, link);
+    }
+  }
+
   function trGroupPath(pathArr) {
     return (pathArr || []).map(p => trTitle(p));
   }
@@ -324,7 +589,7 @@
     $('langBtnEn').classList.toggle('active', LANG === 'en');
 
     const mainTitle = (LANG === 'fr' && TR_FR.meta && TR_FR.meta.title) ? TR_FR.meta.title : DATA.meta.title;
-    document.title = mainTitle + ' - Timeline';
+    document.title = `${t.siteTitle} – AJ Koehler`;
     $('timelineTitle').textContent = mainTitle;
 
     document.querySelectorAll('[data-i18n]').forEach((el) => {
@@ -348,10 +613,6 @@
     $('typeFilter').innerHTML = t.typeOptions(st).map(([v, label]) => `<option value="${v}">${escHtml(label)}</option>`).join('');
     $('typeFilter').value = curType;
 
-    const curCat = $('categoryFilter').value || 'all';
-    $('categoryFilter').innerHTML = t.catOptions.map(([v, label]) => `<option value="${v}">${escHtml(label)}</option>`).join('');
-    $('categoryFilter').value = curCat;
-
     const curGroup = $('groupFilter').value || 'all';
     const gOpts = [`<option value="all">${escHtml(t.allGroupsOpt(DATA.groups.length))}</option>`];
     DATA.groups.forEach((g) => {
@@ -361,17 +622,14 @@
     $('groupFilter').innerHTML = gOpts.join('');
     $('groupFilter').value = curGroup;
 
-    // Legend pills
-    $('legendStrip').innerHTML = t.legendPills.map(([cat, bg, border, label]) =>
-      `<span class="legend-pill" data-cat="${cat}"><i style="background:${bg};${border}"></i>${escHtml(label)}</span>`
+    // Colour legend, also used as the category filter
+    $('legendStrip').setAttribute('aria-label', t.legendLabel);
+    $('legendStrip').innerHTML = t.legendPills.map(([cat, label]) =>
+      `<button type="button" class="legend-pill" data-cat="${cat}"><i class="lg-${cat}" style="background:${LEGEND_COLORS[cat]}"></i>${escHtml(label)}</button>`
     ).join('');
-    document.querySelectorAll('.legend-pill').forEach(pill => {
-      pill.addEventListener('click', () => {
-        $('categoryFilter').value = pill.dataset.cat;
-        applyFilters();
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      });
-    });
+    $('toggleExtraFiltersBtn').title = t.moreFilters;
+    $('toggleExtraFiltersBtn').setAttribute('aria-label', t.moreFilters);
+    $('modalShareBtn').textContent = t.copyLink;
 
     // Main description
     if (LANG === 'fr' && TR_FR.meta && TR_FR.meta.descriptionText) {
@@ -394,6 +652,7 @@
     LANG = lang;
     try { localStorage.setItem('timeline_lang', lang); } catch (e) {}
     applyLanguageUI();
+    updateActiveEra();
   }
 
   async function init() {
@@ -414,15 +673,29 @@
     $('refsLinksCount').textContent = st.uniqueLinks;
     $('refsFilesCount').textContent = st.uniqueFiles;
 
+    const params = new URLSearchParams(window.location.search);
+    DATA.items.forEach((it) => { it.category = categoryOf(it); });
+    if (LEGEND_COLORS[params.get('cat')]) catFilter = params.get('cat');
+    const wantedItem = params.get('item') || '';
+    if (DATA.items.some(i => i.uid === wantedItem)) urlItem = wantedItem;
+
     bindEvents();
     applyLanguageUI();
+    if (urlItem) {
+      noteState[urlItem] = { open: true };
+      redrawNote(urlItem);
+      jumpToItemUid(urlItem);
+    } else if (params.get('view') === 'horizontal') {
+      switchView('horizontal');
+    }
+    updateActiveEra();
   }
 
   function applyFilters() {
     const t = I18N[LANG];
     const q = $('searchInput').value.trim().toLowerCase();
     const typeF = $('typeFilter').value || 'all';
-    const catF = $('categoryFilter').value || 'all';
+    const catF = catFilter;
     const groupF = $('groupFilter').value || 'all';
     const onlyNotes = $('onlyNotesChk').checked;
     const onlyMedia = $('onlyMediaChk').checked;
@@ -474,6 +747,15 @@
       return true;
     });
 
+    document.querySelectorAll('.legend-pill').forEach((p) => {
+      const on = p.dataset.cat === catFilter;
+      p.classList.toggle('active', on);
+      p.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    $('legendStrip').classList.toggle('filtering', catFilter !== 'all');
+    if (urlItem && !filteredItems.some(i => i.uid === urlItem)) urlItem = '';
+    syncUrl();
+
     visibleCount = PAGE_STEP;
     const totalAll = DATA.meta.stats.totalItems;
     $('eventsCounter').textContent = `${totalAll.toLocaleString(LANG === 'fr' ? 'fr-FR' : 'en-US')} ${t.eventsWord}`;
@@ -495,7 +777,7 @@
       }
       const ext = m.kind === 'pdf' ? 'PDF' : 'FILE';
       const sz = formatBytes(m.size);
-      return `<a class="vt-file-chip" href="${escHtml(src)}" target="_blank" rel="noopener"><span class="vt-file-badge">${ext}</span><span>${escHtml(m.name)}</span>${sz ? `<span style="opacity:.65">(${sz})</span>` : ''}</a>`;
+      return `<a class="vt-file-chip" href="${escHtml(src)}" target="_blank" rel="noopener"><span class="vt-file-badge">${ext}</span><span>${escHtml(m.name)}</span>${sz ? `<span style="opacity:.65;white-space:nowrap">(${sz})</span>` : ''}</a>`;
     });
     return `<div class="vt-media-grid">${parts.join('')}</div>`;
   }
@@ -507,24 +789,22 @@
     const isPeriodLike = it.kind === 'period' || (it.kind === 'group' && it.end);
     const kindLabel = t.kinds[it.kind] || it.kind.toUpperCase();
     const title = trTitle(it.title) || '(Untitled)';
-    const desc = trDesc(it.description, false);
-    const hasFrTranslation = LANG === 'fr' && it.description && it.description.trim() && TR_FR.descriptions && TR_FR.descriptions[it.description.trim()];
-    const isLong = desc.length > 520;
     const gPath = trGroupPath(it.groupPath);
     const groupPill = gPath.length
       ? `<button type="button" class="vt-group-pill" data-group-id="${it.groupId || ''}">${escHtml(gPath.join(' › '))}</button>`
       : '';
     const startYearStr = it.start ? fmtYear(it.start.year) : '—';
     const startDmStr = it.start ? fmtDayMonth(it.start) : '';
+    const exactDate = it.start ? `${fmtDayMonth(it.start, true)} ${fmtYear(it.start.year)}` : '';
     const endFullStr = it.end ? fmtFullDate(it.end) : '';
     const durStr = fmtDuration(it.start, it.end);
 
     return `
       <article class="vt-row vt-row-${it.kind}" id="item-${it.uid}" data-idx="${idx}" style="--item-color: ${escHtml(color)}">
         <div class="vt-date-col">
-          <div class="vt-date-top">
+          <div class="vt-date-top" title="${escHtml(exactDate)}">
             <div class="vt-year">${escHtml(startYearStr)}</div>
-            <div class="vt-daymonth">${escHtml(startDmStr)}</div>
+            ${startDmStr ? `<div class="vt-daymonth">${escHtml(startDmStr)}</div>` : ''}
           </div>
           ${isPeriodLike && endFullStr ? `<div class="vt-end-date">${escHtml(endFullStr)}</div>` : ''}
         </div>
@@ -541,15 +821,10 @@
           <div class="vt-meta-line">
             <span class="vt-kind-label">${escHtml(kindLabel)}${it.kind === 'group' ? ` (${it.childCount} ${t.itemsUnit})` : ''}</span>
             ${groupPill}
+            <button type="button" class="vt-share-btn" data-share="${it.uid}" title="${escHtml(t.copyLink)}"><svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6.5 9.5l3-3M7 4.5l1.6-1.6a3 3 0 014.3 4.3L11.3 8.8M9 11.5l-1.6 1.6a3 3 0 01-4.3-4.3L4.7 7.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><span>${escHtml(t.copyLink)}</span></button>
           </div>
           <h3 class="vt-item-title" data-open-idx="${idx}">${escHtml(title)}</h3>
-          ${desc ? `
-            <div class="vt-item-desc ${isLong ? 'vt-desc-collapsed' : ''}" id="desc-${it.uid}" data-showing-orig="0">${linkify(desc)}</div>
-            <div>
-              ${isLong ? `<button type="button" class="vt-expand-btn" data-expand="desc-${it.uid}">${escHtml(t.showFullNote)}</button>` : ''}
-              ${hasFrTranslation ? `<button type="button" class="vt-orig-btn" data-toggle-orig="${idx}" data-target="desc-${it.uid}">${escHtml(t.showOriginalEn)}</button>` : ''}
-            </div>
-          ` : ''}
+          ${(it.description || '').trim() ? `<div id="note-${it.uid}">${noteInnerHtml(it)}</div>` : ''}
           ${renderMediaHtml(it.media)}
         </div>
       </article>
@@ -575,13 +850,69 @@
   }
 
   function renderEraRail() {
-    const rail = $('eraRail');
-    rail.innerHTML = DATA.eraJumps.map((j, i) =>
-      `<button type="button" class="vt-era-btn ${i === 0 ? 'active' : ''}" data-uid="${j.uid}" data-year="${j.year}">${escHtml(fmtYear(j.year))}</button>`
+    const t = I18N[LANG];
+    const pos = new Map(DATA.items.map((it, i) => [it.uid, i]));
+    ERAS.forEach((e) => { e.idx = pos.get(e.uid); e.year = DATA.items[e.idx].start.year; });
+    $('eraRail').innerHTML = ERAS.map((e, i) =>
+      `<button type="button" class="vt-era-btn" data-era="${i}" title="${escHtml(fmtYear(e.year))}">${escHtml(e[LANG])}</button>`
     ).join('');
+    $('eraSelect').setAttribute('aria-label', t.eraMenuLabel);
+    $('eraSelect').innerHTML = `<option value="" disabled hidden>${escHtml(t.eraMenuLabel)}</option>` + ERAS.map((e, i) =>
+      `<option value="${i}">${escHtml(e[LANG])} (${escHtml(fmtYear(e.year))})</option>`
+    ).join('');
+    $('eraSelect').value = '';
+    itemPos = pos;
   }
 
-  function jumpToItemUid(uid) {
+  let itemPos = new Map();
+
+  function jumpToEra(i) {
+    const era = ERAS[i];
+    // Stay inside the current filters: go to the first matching item of that era, or of a later one
+    const target = filteredItems.find(it => itemPos.get(it.uid) >= era.idx) || filteredItems[filteredItems.length - 1];
+    if (currentView === 'horizontal') {
+      const next = ERAS[i + 1];
+      htState.viewStart = era.year;
+      htState.viewEnd = Math.max(era.year + 20, next ? next.year : 3100);
+      drawHorizontal();
+      setActiveEra(i);
+    } else if (target) {
+      jumpToItemUid(target.uid, 'start');
+    }
+  }
+
+  function setActiveEra(i) {
+    document.querySelectorAll('.vt-era-btn').forEach((b, n) => {
+      b.classList.toggle('active', n === i);
+      if (n === i) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current');
+    });
+    $('eraSelect').value = i >= 0 ? String(i) : '';
+  }
+
+  function stickyHeight() {
+    const tb = $('top');
+    return Math.max(0, tb.getBoundingClientRect().bottom);
+  }
+
+  // Marks the era being read
+  function updateActiveEra() {
+    if (currentView !== 'vertical' || !DATA) return;
+    const line = stickyHeight() + 60;
+    const rows = $('vtList').children;
+    let lo = 0, hi = rows.length - 1, found = null;
+    while (lo <= hi) {
+      const mid = (lo + hi) >> 1;
+      if (rows[mid].getBoundingClientRect().top <= line) { found = rows[mid]; lo = mid + 1; } else hi = mid - 1;
+    }
+    const row = found || rows[0];
+    if (!row || !row.id.startsWith('item-')) return;
+    const p = itemPos.get(row.id.slice(5));
+    let i = 0;
+    ERAS.forEach((e, n) => { if (e.idx <= p) i = n; });
+    setActiveEra(i);
+  }
+
+  function jumpToItemUid(uid, block = 'center') {
     if (currentView !== 'vertical') switchView('vertical');
     let idx = filteredItems.findIndex(i => i.uid === uid);
     if (idx === -1) {
@@ -593,15 +924,23 @@
       visibleCount = Math.min(filteredItems.length, idx + 40);
       renderVerticalList();
     }
-    requestAnimationFrame(() => {
-      const el = document.getElementById('item-' + uid);
-      if (el) {
-        el.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        el.style.outline = '2px solid var(--vt-accent)';
-        el.style.borderRadius = '12px';
-        setTimeout(() => { el.style.outline = ''; }, 2200);
-      }
-    });
+    const el = document.getElementById('item-' + uid);
+    if (!el) return;
+    const place = () => {
+      const r = el.getBoundingClientRect();
+      const top = stickyHeight();
+      const room = window.innerHeight - top;
+      const offset = block === 'start' || r.height > room ? 14 : (room - r.height) / 2;
+      window.scrollTo({ top: window.scrollY + r.top - top - offset, behavior: 'instant' });
+    };
+    place();
+    // Pictures loading above can push the item away: put it back, unless the reader has moved
+    let moved = false;
+    const stop = () => { moved = true; };
+    ['wheel', 'touchstart', 'keydown', 'mousedown'].forEach(ev => window.addEventListener(ev, stop, { once: true, passive: true }));
+    [120, 400, 1000, 2000].forEach(ms => setTimeout(() => { if (!moved && el.isConnected) place(); }, ms));
+    el.classList.add('vt-row-flash');
+    setTimeout(() => el.classList.remove('vt-row-flash'), 2600);
   }
 
   function renderComments() {
@@ -654,8 +993,8 @@
     if (dur) dateStr += ` (${dur})`;
     $('modalDates').textContent = dateStr;
 
-    const desc = trDesc(it.description, modalShowOriginal);
-    $('modalBody').innerHTML = desc ? linkify(desc) : `<em style="opacity:.6">${escHtml(t.noNotes)}</em>`;
+    const note = parseNote(trDesc(it.description, modalShowOriginal));
+    $('modalBody').innerHTML = note.blocks.length ? fullNoteHtml(note) + sourcesRowHtml(note) : `<em style="opacity:.6">${escHtml(t.noNotes)}</em>`;
     $('modalMedia').innerHTML = renderMediaHtml(it.media);
     if (it.links && it.links.length) {
       $('modalLinks').innerHTML = `<strong>${escHtml(t.extractedLinks)}</strong><ul>` +
@@ -666,6 +1005,15 @@
     $('modalPrevBtn').disabled = idx <= 0;
     $('modalNextBtn').disabled = idx >= filteredItems.length - 1;
     $('detailModal').classList.remove('hidden');
+    urlItem = it.uid;
+    syncUrl();
+  }
+
+  function closeDetailModal() {
+    if ($('detailModal').classList.contains('hidden')) return;
+    $('detailModal').classList.add('hidden');
+    urlItem = '';
+    syncUrl();
   }
 
   function renderRefsModal() {
@@ -709,7 +1057,12 @@
     $('btnViewHorizontal').classList.toggle('active', view === 'horizontal');
     $('verticalViewContainer').classList.toggle('hidden', view !== 'vertical');
     $('horizontalViewContainer').classList.toggle('hidden', view !== 'horizontal');
+    $('btnViewVertical').setAttribute('aria-selected', String(view === 'vertical'));
+    $('btnViewHorizontal').setAttribute('aria-selected', String(view === 'horizontal'));
+    if (view === 'horizontal') urlItem = '';
+    syncUrl();
     if (view === 'horizontal') requestAnimationFrame(() => drawHorizontal());
+    else updateActiveEra();
   }
 
   function drawHorizontal() {
@@ -739,7 +1092,7 @@
     const t = I18N[LANG];
     $('htRangeLabel').textContent = `${fmtY(htState.viewStart)} — ${fmtY(htState.viewEnd)} (${filteredItems.length.toLocaleString(LANG === 'fr' ? 'fr-FR' : 'en-US')} ${t.itemsUnit})`;
 
-    const rawStep = span / 10;
+    const rawStep = span / Math.min(10, Math.max(3, W / 105));
     const mag = Math.pow(10, Math.floor(Math.log10(Math.max(1, rawStep))));
     const step = rawStep / mag > 5 ? mag * 10 : rawStep / mag > 2 ? mag * 5 : rawStep / mag > 1 ? mag * 2 : mag;
     const firstTick = Math.ceil(htState.viewStart / step) * step;
@@ -814,7 +1167,7 @@
   function resetAllFilters() {
     $('searchInput').value = '';
     $('typeFilter').value = 'all';
-    $('categoryFilter').value = 'all';
+    catFilter = 'all';
     $('groupFilter').value = 'all';
     $('onlyNotesChk').checked = false;
     $('onlyMediaChk').checked = false;
@@ -857,17 +1210,50 @@
       $('searchInput').value = '';
       applyFilters();
     });
-    ['typeFilter', 'categoryFilter', 'groupFilter', 'onlyNotesChk', 'onlyMediaChk', 'onlyLinksChk', 'includeGroupsChk'].forEach(id => {
+    ['typeFilter', 'groupFilter', 'onlyNotesChk', 'onlyMediaChk', 'onlyLinksChk', 'includeGroupsChk'].forEach(id => {
       $(id).addEventListener('change', applyFilters);
     });
     $('toggleExtraFiltersBtn').addEventListener('click', () => {
       $('extraFiltersBar').classList.toggle('hidden');
+      $('top').classList.toggle('filters-open');
       $('toggleExtraFiltersBtn').classList.toggle('active');
     });
     $('resetAllFiltersBtn').addEventListener('click', resetAllFilters);
+    $('legendStrip').addEventListener('click', (e) => {
+      const pill = e.target.closest('.legend-pill');
+      if (!pill) return;
+      catFilter = catFilter === pill.dataset.cat ? 'all' : pill.dataset.cat;
+      applyFilters();
+      if (currentView === 'vertical') window.scrollTo({ top: 0, behavior: 'instant' });
+      updateActiveEra();
+    });
+    $('eraSelect').addEventListener('change', () => {
+      if ($('eraSelect').value !== '') jumpToEra(Number($('eraSelect').value));
+    });
 
-    $('btnViewVertical').addEventListener('click', () => switchView('vertical'));
-    $('btnViewHorizontal').addEventListener('click', () => switchView('horizontal'));
+    let eraTick = false;
+    window.addEventListener('scroll', () => {
+      if (eraTick) return;
+      eraTick = true;
+      requestAnimationFrame(() => { eraTick = false; updateActiveEra(); });
+    }, { passive: true });
+
+    // The toolbar sticks just under the header, whatever the header's height
+    const setHeaderH = () => document.documentElement.style.setProperty('--header-h', document.querySelector('.tg-header').offsetHeight + 'px');
+    setHeaderH();
+    window.addEventListener('resize', setHeaderH);
+    // The toolbar can wrap on two or three lines: keep the era rail below it
+    new ResizeObserver(() => document.documentElement.style.setProperty('--toolbar-h', $('top').offsetHeight + 'px')).observe($('top'));
+
+    // The two views have very different heights: start the new one from its top
+    const showView = (view) => {
+      if (view === currentView) return;
+      switchView(view);
+      const top = $('top').offsetTop;
+      window.scrollTo({ top: Math.min(window.scrollY, view === 'horizontal' ? $('horizontalViewContainer').getBoundingClientRect().top + window.scrollY - stickyHeight() : top), behavior: 'instant' });
+    };
+    $('btnViewVertical').addEventListener('click', () => showView('vertical'));
+    $('btnViewHorizontal').addEventListener('click', () => showView('horizontal'));
 
     $('vtLoadMoreBtn').addEventListener('click', () => {
       visibleCount = Math.min(filteredItems.length, visibleCount + PAGE_STEP);
@@ -879,27 +1265,28 @@
     });
 
     $('vtList').addEventListener('click', (e) => {
-      const t = I18N[LANG];
       const expandBtn = e.target.closest('[data-expand]');
       if (expandBtn) {
-        const el = document.getElementById(expandBtn.dataset.expand);
-        if (el) {
-          const collapsed = el.classList.toggle('vt-desc-collapsed');
-          expandBtn.textContent = collapsed ? t.showFullNote : t.collapseNote;
+        const uid = expandBtn.dataset.expand;
+        const wasOpen = !!(noteState[uid] && noteState[uid].open);
+        noteState[uid] = { ...noteState[uid], open: !wasOpen };
+        redrawNote(uid);
+        const row = document.getElementById('item-' + uid);
+        if (wasOpen && row && row.getBoundingClientRect().top < stickyHeight()) {
+          window.scrollTo({ top: window.scrollY + row.getBoundingClientRect().top - stickyHeight() - 14, behavior: 'instant' });
         }
         return;
       }
       const origBtn = e.target.closest('[data-toggle-orig]');
       if (origBtn) {
-        const idx = Number(origBtn.dataset.toggleOrig);
-        const target = document.getElementById(origBtn.dataset.target);
-        const it = filteredItems[idx];
-        if (target && it) {
-          const showingOrig = target.dataset.showingOrig === '1';
-          target.dataset.showingOrig = showingOrig ? '0' : '1';
-          target.innerHTML = linkify(trDesc(it.description, !showingOrig));
-          origBtn.textContent = showingOrig ? t.showOriginalEn : t.showFrench;
-        }
+        const uid = origBtn.dataset.toggleOrig;
+        noteState[uid] = { ...noteState[uid], orig: !(noteState[uid] && noteState[uid].orig) };
+        redrawNote(uid);
+        return;
+      }
+      const shareBtn = e.target.closest('[data-share]');
+      if (shareBtn) {
+        copyItemLink(shareBtn.dataset.share, shareBtn);
         return;
       }
       const grpBtn = e.target.closest('[data-group-id]');
@@ -922,19 +1309,20 @@
 
     $('eraRail').addEventListener('click', (e) => {
       const btn = e.target.closest('.vt-era-btn');
-      if (!btn) return;
-      document.querySelectorAll('.vt-era-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      jumpToItemUid(btn.dataset.uid);
+      if (btn) jumpToEra(Number(btn.dataset.era));
     });
 
-    $('closeModalBtn').addEventListener('click', () => $('detailModal').classList.add('hidden'));
+    $('closeModalBtn').addEventListener('click', closeDetailModal);
+    $('modalShareBtn').addEventListener('click', (e) => {
+      const it = filteredItems[currentModalIdx];
+      if (it) copyItemLink(it.uid, e.currentTarget);
+    });
     $('modalOrigToggleBtn').addEventListener('click', () => {
       modalShowOriginal = !modalShowOriginal;
       openDetailModal(currentModalIdx, true);
     });
     $('detailModal').addEventListener('click', (e) => {
-      if (e.target === $('detailModal')) $('detailModal').classList.add('hidden');
+      if (e.target === $('detailModal')) closeDetailModal();
       const thumb = e.target.closest('[data-lightbox]');
       if (thumb) {
         $('lightboxImg').src = thumb.dataset.lightbox;
@@ -946,7 +1334,7 @@
     $('modalNextBtn').addEventListener('click', () => openDetailModal(currentModalIdx + 1));
     $('modalJumpBtn').addEventListener('click', () => {
       const it = filteredItems[currentModalIdx];
-      $('detailModal').classList.add('hidden');
+      closeDetailModal();
       if (it) jumpToItemUid(it.uid);
     });
 
@@ -1014,16 +1402,24 @@
       htState.viewEnd = 3100;
       drawHorizontal();
     });
-    vp.addEventListener('mousedown', (e) => {
+    const hitAt = (e) => {
+      const rect = vp.getBoundingClientRect();
+      const mx = e.clientX - rect.left;
+      const my = e.clientY - rect.top;
+      return htState.hitBoxes.find(b => mx >= b.x && mx <= b.x + b.w && my >= b.y && my <= b.y + b.h);
+    };
+    vp.addEventListener('pointerdown', (e) => {
       htState.dragging = true;
+      htState.moved = false;
       htState.dragStartX = e.clientX;
       htState.dragStartView = htState.viewStart;
     });
-    window.addEventListener('mouseup', () => { htState.dragging = false; });
-    window.addEventListener('mousemove', (e) => {
+    ['pointerup', 'pointercancel'].forEach(ev => window.addEventListener(ev, () => { htState.dragging = false; }));
+    window.addEventListener('pointermove', (e) => {
       if (htState.dragging && currentView === 'horizontal') {
         const span = htState.viewEnd - htState.viewStart;
         const dx = e.clientX - htState.dragStartX;
+        if (Math.abs(dx) > 4) htState.moved = true;
         const dYear = -(dx / vp.clientWidth) * span;
         htState.viewStart = htState.dragStartView + dYear;
         htState.viewEnd = htState.viewStart + span;
@@ -1034,7 +1430,7 @@
       const rect = vp.getBoundingClientRect();
       const mx = e.clientX - rect.left;
       const my = e.clientY - rect.top;
-      const hit = htState.hitBoxes.find(b => mx >= b.x && mx <= b.x + b.w && my >= b.y && my <= b.y + b.h);
+      const hit = hitAt(e);
       const tip = $('htTooltip');
       if (hit) {
         htState.hoveredItem = hit;
@@ -1061,8 +1457,9 @@
       htState.viewEnd = htState.viewStart + newSpan;
       drawHorizontal();
     }, { passive: false });
-    vp.addEventListener('click', () => {
-      if (htState.hoveredItem) openDetailModal(htState.hoveredItem.idx);
+    vp.addEventListener('click', (e) => {
+      const hit = htState.moved ? null : hitAt(e);
+      if (hit) openDetailModal(hit.idx);
     });
 
     window.addEventListener('resize', () => {
@@ -1070,7 +1467,7 @@
     });
     window.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
-        $('detailModal').classList.add('hidden');
+        closeDetailModal();
         $('refsModal').classList.add('hidden');
         $('lightbox').classList.add('hidden');
       }

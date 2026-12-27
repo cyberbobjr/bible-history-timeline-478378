@@ -3,20 +3,21 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Absolute Chronology Bible History Timeline - Archive</title>
+  <title>Chronologie absolue de la Bible – AJ Koehler</title>
+  <meta name="description" content="Frise de l'histoire biblique par AJ Koehler : 1 842 événements et périodes, notes, sources et documents, en français et en anglais." />
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
   <!-- Top Site Header -->
   <header class="tg-header">
     <div class="tg-header-left">
-      <a href="#top" class="tg-brand" title="Local full archive of time.graphics/line/478378">
-        <span class="tg-brand-text">TIME.GRAPHICS</span>
-        <span class="tg-archive-pill" data-i18n="archivePill">ARCHIVE LOCALE #478378</span>
+      <a href="#top" class="tg-brand">
+        <span class="tg-brand-text" data-i18n="siteTitle">Chronologie absolue de la Bible</span>
+        <span class="tg-brand-credit" data-i18n="siteCredit">par AJ Koehler</span>
       </a>
       <nav class="tg-nav">
         <a href="#timeline-section" class="tg-nav-link" data-i18n="navTimeline">Frise</a>
-        <a href="#about-section" class="tg-nav-link" data-i18n="navAbout">À propos &amp; Légende</a>
+        <a href="#about-section" class="tg-nav-link" data-i18n="navAbout">À propos</a>
         <a href="#comments-section" class="tg-nav-link"><span data-i18n="navComments">Commentaires</span> <span id="navCommentsCount" class="badge-mini">6</span></a>
         <button id="openRefsBtn" type="button" class="tg-nav-btn"><span data-i18n="navRefs">Références &amp; PDF</span> <span id="navRefsCount" class="badge-mini">187</span></button>
       </nav>
@@ -46,9 +47,11 @@
           <span data-i18n="viewVertical">Verticale</span>
         </button>
       </div>
-      <span id="eventsCounter" class="vt-counter">1 842 événements</span>
+      <span id="eventsCounter" class="vt-counter">1 842 éléments</span>
       <span id="filteredBadge" class="vt-filtered-badge hidden"></span>
     </div>
+
+    <select id="eraSelect" class="vt-select vt-era-select"></select>
 
     <div class="vt-toolbar-right">
       <div class="vt-search-box">
@@ -57,12 +60,13 @@
         <button id="clearSearchBtn" type="button" class="vt-clear-btn hidden" title="Clear">×</button>
       </div>
       <select id="typeFilter" class="vt-select"></select>
-      <select id="categoryFilter" class="vt-select"></select>
       <select id="groupFilter" class="vt-select"></select>
       <button id="toggleExtraFiltersBtn" type="button" class="vt-tool-btn" title="More filters">
         <svg width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="M2 4h12M4 8h8M6 12h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
       </button>
     </div>
+
+    <div id="legendStrip" class="legend-strip" role="group"></div>
   </div>
 
   <!-- Secondary Filter Strip -->
@@ -120,8 +124,6 @@
         </div>
       </div>
 
-      <div id="legendStrip" class="legend-strip"></div>
-
       <div id="timelineDescription" class="rich-description"></div>
 
       <div class="contributors-box">
@@ -158,6 +160,7 @@
       <div class="modal-header">
         <div id="modalBadges" class="modal-badges"></div>
         <div style="display:flex;align-items:center;gap:8px">
+          <button id="modalShareBtn" type="button" class="tg-action-btn"></button>
           <button id="modalOrigToggleBtn" type="button" class="tg-action-btn hidden"></button>
           <button id="closeModalBtn" type="button" class="modal-close" aria-label="Close">×</button>
         </div>

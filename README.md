@@ -1,7 +1,9 @@
-# Absolute Chronology Bible History Timeline (Archive locale complète)
+# Chronologie absolue de la Bible
 
-Reproduction locale complète et hors-ligne de la page :
+Frise créée par AJ Koehler, publiée à l'origine sur time.graphics :
 https://time.graphics/line/478378?view=vertical
+
+Ce site en est une copie consultable, en français et en anglais.
 
 ## Contenu extrait (100 % intégral)
 - **1 842 éléments chronologiques** :
@@ -26,7 +28,7 @@ npm start
 Puis ouvrir dans votre navigateur : **http://127.0.0.1:4783**
 
 ## Structure du projet
-- `public/` — Interface web (vue verticale par défaut fidèle à `?view=vertical`, vue frise horizontale interactive, recherche plein texte, filtres par type/catégorie/groupe, index des références & PDF, légende, commentaires, export JSON/CSV)
+- `index.html`, `app.js`, `styles.css` — Interface web (vue verticale par défaut fidèle à `?view=vertical`, vue frise horizontale interactive, recherche plein texte, filtres par type, légende et groupe, index des références & PDF, légende, commentaires, export JSON/CSV)
 - `data/` — Données JSON brutes (`timeline_raw.json`, `comments_raw.json`) et normalisées (`timeline_normalized.json`, `media_manifest.json`)
 - `media/` — Tous les fichiers téléchargés localement (`img/`, `files/`, `avatars/`)
 - `server.js` — Serveur HTTP Node.js autonome (zéro dépendance)
