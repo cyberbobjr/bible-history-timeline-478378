@@ -786,14 +786,19 @@
     }
   }
 
-  function renderMediaHtml(mediaList) {
+  // Files with a `lang` (translated documents) only show in that language.
+  const forLang = (m) => !m.lang || m.lang === LANG;
+  const FILE_BADGES = { pdf: 'PDF', html: 'HTML' };
+
+  function renderMediaHtml(allMedia) {
+    const mediaList = (allMedia || []).filter(forLang);
     if (!mediaList || !mediaList.length) return '';
     const parts = mediaList.map((m) => {
       const src = './' + m.localPath;
       if (m.kind === 'image') {
         return `<img class="vt-thumb" loading="lazy" src="${escHtml(src)}" alt="${escHtml(m.name)}" data-lightbox="${escHtml(src)}" data-caption="${escHtml(m.name)}" />`;
       }
-      const ext = m.kind === 'pdf' ? 'PDF' : 'FILE';
+      const ext = FILE_BADGES[m.kind] || 'FILE';
       const sz = formatBytes(m.size);
       return `<a class="vt-file-chip" href="${escHtml(src)}" target="_blank" rel="noopener"><span class="vt-file-badge">${ext}</span><span>${escHtml(m.name)}</span>${sz ? `<span style="opacity:.65;white-space:nowrap">(${sz})</span>` : ''}</a>`;
     });
@@ -1027,13 +1032,13 @@
         </div>
       `).join('') || `<div style="padding:24px;color:var(--vt-muted)">${escHtml(t.noLinks)}</div>`;
     } else {
-      const rows = DATA.references.files.filter(f =>
-        !q || f.name.toLowerCase().includes(q) || f.refs.some(x => (x.title + ' ' + trTitle(x.title)).toLowerCase().includes(q))
+      const rows = DATA.references.files.filter(f => forLang(f) && (
+        !q || f.name.toLowerCase().includes(q) || f.refs.some(x => (x.title + ' ' + trTitle(x.title)).toLowerCase().includes(q)))
       );
       list.innerHTML = rows.map(f => `
         <div class="ref-item">
           <div class="ref-item-url">
-            <span class="vt-file-badge" style="margin-right:6px">${f.kind === 'pdf' ? 'PDF' : 'FILE'}</span>
+            <span class="vt-file-badge" style="margin-right:6px">${FILE_BADGES[f.kind] || 'FILE'}</span>
             <a href="./${escHtml(f.localPath)}" target="_blank" rel="noopener">${escHtml(f.name)}</a>
             <span style="opacity:.65;font-size:12px;margin-left:8px">${formatBytes(f.size)}</span>
           </div>

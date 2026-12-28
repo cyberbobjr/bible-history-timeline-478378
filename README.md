@@ -15,6 +15,7 @@ Ce site en est une copie consultable, en français et en anglais.
 - **367 médias et fichiers joints téléchargés localement** (~161,8 Mo, 0 échec) :
   - **228** images (`media/img/`)
   - **139** pièces jointes PDF et images (`media/files/`)
+- **Ajout à la copie** : traduction française du document d'AJ Koehler sur le site de Durupinar (`media/files/durupinar-fr/`)
 - **Description complète et légende** de l'auteur (AJ Koehler)
 
 ## Lancer le site localement
